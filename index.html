@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f0e6" />
+    <title>911 Command Center — Unified Emergency Dispatch & Public Safety Platform</title>
+    <meta
+      name="description"
+      content="911 Command Center unifies citizen SOS reporting, live CAD GPS dispatch, AI-assisted call triage, disaster early warnings, and multi-agency responder coordination on one platform."
+    />
+    <meta property="og:title" content="911 Command Center — Emergency Dispatch & Public Safety Platform" />
+    <meta
+      property="og:description"
+      content="Real-time emergency intake, WebRTC/GSM voice fallback, live GPS dispatch mapping, disaster broadcasts, and immutable audit trails."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('911-theme') || 'light';
+          var resolved = theme === 'dark' ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', resolved);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
