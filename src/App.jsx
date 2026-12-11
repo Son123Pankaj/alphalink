@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useLayoutEffect } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import PlatformOverview from './components/PlatformOverview'
@@ -14,6 +14,7 @@ import DemoRequestSection from './components/DemoRequestSection'
 import Footer from './components/Footer'
 import LightboxModal from './components/LightboxModal'
 import GlobalContactDesk from './components/GlobalContactDesk'
+import FaqSection from './components/FaqSection'
 
 function getInitialTheme() {
   try {
@@ -26,9 +27,18 @@ function getInitialTheme() {
 
 export default function App() {
   const [zoomItem, setZoomItem] = useState(null)
-  const [theme, setTheme] = useState(getInitialTheme)
+  // Start from the same theme the prerendered HTML was built with ("light") so
+  // hydration matches, then apply the stored preference before first paint.
+  const [theme, setTheme] = useState('light')
+  const [themeReady, setThemeReady] = useState(false)
+
+  useLayoutEffect(() => {
+    setTheme(getInitialTheme())
+    setThemeReady(true)
+  }, [])
 
   useEffect(() => {
+    if (!themeReady) return
     document.documentElement.setAttribute('data-theme', theme)
     try {
       localStorage.setItem('911-theme', theme)
@@ -37,7 +47,7 @@ export default function App() {
     if (metaTheme) {
       metaTheme.setAttribute('content', theme === 'dark' ? '#05060a' : '#f5f0e6')
     }
-  }, [theme])
+  }, [theme, themeReady])
 
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
 
@@ -55,6 +65,7 @@ export default function App() {
         <EcosystemSection onZoom={setZoomItem} />
         <UseCasesBenefits onZoom={setZoomItem} />
         <SecurityReliability onZoom={setZoomItem} />
+        <FaqSection />
         <DemoRequestSection />
       </main>
       <Footer />

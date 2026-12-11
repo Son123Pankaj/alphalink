@@ -38,6 +38,8 @@ export default function ScreenshotFrame({
         {isMobile ? (
           <div className="flex h-full items-center justify-center overflow-hidden rounded-[18px] border-2 border-slate-700/80 bg-white shadow-lg transition-transform duration-300 group-hover:scale-[1.02]">
             <img
+              loading="lazy"
+              decoding="async"
               src={src}
               alt={alt}
               className="h-full w-auto max-w-full object-contain"
@@ -45,6 +47,8 @@ export default function ScreenshotFrame({
           </div>
         ) : (
           <img
+            loading="lazy"
+            decoding="async"
             src={src}
             alt={alt}
             className={`max-h-full max-w-full rounded-md object-contain transition-transform duration-300 group-hover:scale-[1.02] ${

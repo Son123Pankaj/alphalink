@@ -117,6 +117,8 @@ export default function VideoDemosSection() {
                             <div className="grid h-full w-full grid-cols-12 gap-1.5 bg-[#070b14] p-2">
                               <div className="relative col-span-8 overflow-hidden rounded-lg border border-white/10 bg-[#0b111e]">
                                 <img
+                                  loading="lazy"
+                                  decoding="async"
                                   src={video.posterImage}
                                   alt={video.title}
                                   className="h-full w-full object-cover object-top brightness-90 transition duration-500 group-hover:scale-[1.02]"
@@ -127,6 +129,8 @@ export default function VideoDemosSection() {
                               </div>
                               <div className="relative col-span-4 overflow-hidden rounded-lg border border-white/15 bg-[#0b111e]">
                                 <img
+                                  loading="lazy"
+                                  decoding="async"
                                   src={video.secondaryImage}
                                   alt="911 Mobile SOS App screen"
                                   className="h-full w-full object-cover object-top brightness-95 transition duration-500 group-hover:scale-[1.03]"
@@ -144,6 +148,8 @@ export default function VideoDemosSection() {
                                   className="relative overflow-hidden rounded border border-white/10 bg-[#0b111e]"
                                 >
                                   <img
+                                    loading="lazy"
+                                    decoding="async"
                                     src={cam.img}
                                     alt={cam.label}
                                     className="h-full w-full object-cover brightness-90 transition duration-500 group-hover:scale-[1.03]"

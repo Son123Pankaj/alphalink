@@ -35,9 +35,11 @@ export default function SoftwareShowcase({ onZoom }) {
               return (
                 <button
                   key={tab.id}
+                  id={`showcase-tab-${tab.id}`}
                   role="tab"
                   type="button"
                   aria-selected={selected}
+                  aria-controls={`showcase-panel-${tab.id}`}
                   onClick={() => setActiveTabId(tab.id)}
                   className={`whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] ${
                     selected
@@ -52,8 +54,16 @@ export default function SoftwareShowcase({ onZoom }) {
           </div>
         </div>
 
+        {SHOWCASE_TABS.map((tab) => (
+        <div
+          key={tab.id}
+          role="tabpanel"
+          id={`showcase-panel-${tab.id}`}
+          aria-labelledby={`showcase-tab-${tab.id}`}
+          hidden={tab.id !== activeTab.id}
+        >
         <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {activeTab.items.map((item) => (
+          {tab.items.map((item) => (
             <article
               key={item.title}
               className="flex flex-col rounded-2xl border border-[var(--line)] bg-[var(--card2)] p-4 shadow-xs transition hover:border-[var(--accent-border)]"
@@ -72,6 +82,8 @@ export default function SoftwareShowcase({ onZoom }) {
             </article>
           ))}
         </div>
+        </div>
+        ))}
       </div>
     </section>
   )

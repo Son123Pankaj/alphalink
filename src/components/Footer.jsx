@@ -28,6 +28,8 @@ const REFERENCE_LINKS = [
   { label: 'Ecosystem & GIS', href: '#ecosystem' },
   { label: 'Security & Audit', href: '#security' },
   { label: 'App Permissions', href: '#app-onboarding' },
+  { label: 'Use Cases', href: '#use-cases' },
+  { label: 'FAQ', href: '#faq' },
   { label: 'Request a Demo', href: '#demo' },
 ]
 
@@ -154,7 +156,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[var(--line)] pt-6 sm:flex-row sm:items-center">
-          <p className="text-xs text-[var(--muted)]">
+          <p className="text-xs text-[var(--muted)]" suppressHydrationWarning>
             &copy; {new Date().getFullYear()} 911 Command Center. All rights reserved.
           </p>
           <a

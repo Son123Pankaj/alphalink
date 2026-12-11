@@ -27,7 +27,7 @@ export default function Hero({ onZoom }) {
             </div>
 
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-              Smart City AI Command Center &amp; Rapid 911 Dispatch
+              Avyukta 911 Command Center: Smart City AI &amp; Rapid Emergency Dispatch
             </h1>
 
             <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-[17px]">

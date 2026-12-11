@@ -1,40 +1,113 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth" data-theme="light">
+<html lang="en" class="scroll-smooth" data-theme="light" prefix="og: https://ogp.me/ns#">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f5f0e6" />
-    <title>Avyukta 911 Command Center — AI Vision, E-Challan &amp; Emergency Dispatch</title>
-    <meta
-      name="description"
-      content="Avyukta 911 Command Center unifies Smart City Vision AI, ANPR E-Challan workflows, 911 Emergency CAD, Android & iOS Citizen SOS apps, and Indoor AI HRMS."
-    />
-    <meta property="og:title" content="911 Command Center — Emergency Dispatch & Public Safety Platform" />
-    <meta
-      property="og:description"
-      content="Real-time emergency intake, WebRTC/GSM voice fallback, live GPS dispatch mapping, disaster broadcasts, and immutable audit trails."
-    />
+
+    <!-- Primary search metadata -->
+    <title>Avyukta 911 Command Center | AI Emergency Dispatch</title>
+    <meta name="description" content="Avyukta 911 Command Center unifies emergency dispatch CAD, smart city AI vision, ANPR e-challan, citizen SOS apps, live GPS tracking and indoor AI HRMS." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="%VITE_PUBLIC_SITE_URL%" />
+
+    <!-- Favicons: files are served from Vite's public directory -->
+    <link rel="icon" type="image/png" sizes="96x96" href="%BASE_URL%favicon-96x96.png" />
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="%BASE_URL%favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />
+
+    <!-- Open Graph: Facebook, LinkedIn, WhatsApp -->
     <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <meta property="og:site_name" content="Avyukta 911 Command Center" />
+    <meta property="og:title" content="Avyukta 911 Command Center | AI Emergency Dispatch" />
+    <meta property="og:description" content="Unified public safety platform with emergency CAD, WebRTC/GSM voice fallback, live GPS dispatch, smart city AI vision, ANPR e-challan and citizen SOS apps." />
+    <meta property="og:url" content="%VITE_PUBLIC_SITE_URL%" />
+    <meta property="og:image" content="%VITE_PUBLIC_SITE_URL%og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Avyukta 911 Command Center — AI emergency dispatch and public safety platform" />
+
+    <!-- X / Twitter social preview -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Avyukta 911 Command Center | AI Emergency Dispatch" />
+    <meta name="twitter:description" content="Emergency CAD, live GPS dispatch, AI vision, ANPR e-challan and citizen SOS apps in one public safety platform." />
+    <meta name="twitter:image" content="%VITE_PUBLIC_SITE_URL%og-image.png" />
+    <meta name="twitter:image:alt" content="Avyukta 911 Command Center — AI emergency dispatch and public safety platform" />
+
+    <!-- Structured data: machine-readable page and brand context -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "%VITE_PUBLIC_SITE_URL%#organization",
+            "name": "Avyukta"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "%VITE_PUBLIC_SITE_URL%#website",
+            "url": "%VITE_PUBLIC_SITE_URL%",
+            "name": "Avyukta 911 Command Center",
+            "inLanguage": "en",
+            "publisher": { "@id": "%VITE_PUBLIC_SITE_URL%#organization" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "%VITE_PUBLIC_SITE_URL%#webpage",
+            "url": "%VITE_PUBLIC_SITE_URL%",
+            "name": "Avyukta 911 Command Center | AI Emergency Dispatch",
+            "description": "Avyukta 911 Command Center unifies emergency dispatch CAD, smart city AI vision, ANPR e-challan, citizen SOS apps, live GPS tracking and indoor AI HRMS.",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "%VITE_PUBLIC_SITE_URL%#website" },
+            "publisher": { "@id": "%VITE_PUBLIC_SITE_URL%#organization" },
+            "about": { "@type": "Thing", "name": "Avyukta 911 Command Center" }
+          }
+        ]
+      }
+    </script>
+
+    <!-- Apply saved theme before the React application paints -->
     <script>
       (function () {
+        var theme = 'light';
         try {
-          var theme = localStorage.getItem('911-theme') || 'light';
-          var resolved = theme === 'dark' ? 'dark' : 'light';
-          document.documentElement.setAttribute('data-theme', resolved);
+          theme = localStorage.getItem('911-theme') === 'dark' ? 'dark' : 'light';
         } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'light');
+          // Keep the default light theme when storage is unavailable.
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) {
+          function syncThemeColor() {
+            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            themeColor.setAttribute('content', isDark ? '#0f172a' : '#f5f0e6');
+          }
+          syncThemeColor();
+          new MutationObserver(syncThemeColor).observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+          });
         }
       })();
     </script>
+
+    <!-- Preserve existing Jost font and optimize connection setup -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body class="antialiased">
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Avyukta 911 Command Center</h1>
+        <p>AI-powered emergency dispatch and public safety platform with emergency CAD, smart city AI vision, automatic number plate recognition (ANPR), e-challan workflows, citizen SOS apps, GPS dispatch mapping and indoor AI HRMS.</p>
+        <p>Please enable JavaScript to use the interactive command center.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

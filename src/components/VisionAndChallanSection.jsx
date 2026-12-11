@@ -91,9 +91,11 @@ export default function VisionAndChallanSection({ onZoom }) {
               return (
                 <button
                   key={tab.id}
+                  id={`vision-tab-${tab.id}`}
                   role="tab"
                   type="button"
                   aria-selected={selected}
+                  aria-controls={`vision-panel-${tab.id}`}
                   onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] ${
                     selected
@@ -110,7 +112,12 @@ export default function VisionAndChallanSection({ onZoom }) {
         </div>
 
         {/* Tab 1: Outdoor AI CCTV & Public Safety (8 Cards with real CCTV scenes) */}
-        {activeTab === 'outdoor' && (
+        <div
+          role="tabpanel"
+          id="vision-panel-outdoor"
+          aria-labelledby="vision-tab-outdoor"
+          hidden={activeTab !== 'outdoor'}
+        >
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {OUTDOOR_VISION_SCENARIOS.map((item) => (
               <article
@@ -131,10 +138,15 @@ export default function VisionAndChallanSection({ onZoom }) {
               </article>
             ))}
           </div>
-        )}
+        </div>
 
         {/* Tab 2: 6-Stage Automated E-Challan & Rajasthan Enforcement Benchmark */}
-        {activeTab === 'echallan' && (
+        <div
+          role="tabpanel"
+          id="vision-panel-echallan"
+          aria-labelledby="vision-tab-echallan"
+          hidden={activeTab !== 'echallan'}
+        >
           <div className="mt-8 space-y-6">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {ECHALLAN_STAGES.map((stage) => (
@@ -303,10 +315,15 @@ export default function VisionAndChallanSection({ onZoom }) {
               </div>
             </div>
           </div>
-        )}
+        </div>
 
         {/* Tab 3: Indoor AI HRMS, Digital Twin Floorplan & 4-Stage Factory Device Audit */}
-        {activeTab === 'indoor' && (
+        <div
+          role="tabpanel"
+          id="vision-panel-indoor"
+          aria-labelledby="vision-tab-indoor"
+          hidden={activeTab !== 'indoor'}
+        >
           <div className="mt-8 space-y-6">
             {/* Upper 2-Column Split: 2x2 Capability Grid + Interactive Digital Twin Floorplan */}
             <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
@@ -421,6 +438,8 @@ export default function VisionAndChallanSection({ onZoom }) {
               <article className="flex flex-col rounded-2xl border border-[var(--line)] bg-[var(--card2)] p-4 shadow-xs transition hover:border-[var(--accent-border)]">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--line)] bg-[#070b14]">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={indoorHrmsMonitoring}
                     alt="Live Seat Dwell and Floor Occupancy AI CCTV console"
                     className="h-full w-full object-cover"
@@ -455,6 +474,8 @@ export default function VisionAndChallanSection({ onZoom }) {
               <article className="flex flex-col rounded-2xl border border-[var(--line)] bg-[var(--card2)] p-4 shadow-xs transition hover:border-[var(--accent-border)]">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--line)] bg-[#070b14]">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={realFactoryStageAudit}
                     alt="Factory PCB and device assembly bay CCTV feed with 4-stage QC checkpoints"
                     className="h-full w-full object-cover brightness-90"
@@ -503,6 +524,8 @@ export default function VisionAndChallanSection({ onZoom }) {
               <article className="flex flex-col rounded-2xl border border-[var(--line)] bg-[var(--card2)] p-4 shadow-xs transition hover:border-[var(--accent-border)]">
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--line)] bg-[#070b14]">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={adminShiftRoster}
                     alt="Enterprise shift management, roster audit, and HRIS payroll sync dashboard"
                     className="h-full w-full object-cover object-top brightness-90"
@@ -598,7 +621,7 @@ export default function VisionAndChallanSection({ onZoom }) {
               </article>
             </div>
           </div>
-        )}
+        </div>
 
         {/* Always-visible compact 4-stage Hybrid Hardware & Streaming Pipeline */}
         <div className="mt-8 rounded-2xl border border-[var(--line)] bg-[var(--card2)] p-5">

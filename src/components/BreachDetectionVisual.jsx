@@ -19,6 +19,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
       {scenarioId === 'seatbelt-mobile' && (
         <div className="relative h-full w-full">
           <img
+            loading="lazy"
+            decoding="async"
             src={realSeatbeltMobile}
             alt="Traffic camera capture showing driver without seatbelt using mobile phone with license plate RJ14 CX 4589"
             className="h-full w-full object-cover"
@@ -49,6 +51,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
       {scenarioId === 'red-light-speed' && (
         <div className="relative h-full w-full overflow-hidden">
           <img
+            loading="lazy"
+            decoding="async"
             src={realRedLightIntersection}
             alt="Overhead city intersection CCTV showing red signal, white stop line, and zebra crosswalk"
             className="h-full w-full object-cover brightness-95 contrast-105"
@@ -78,6 +82,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
             </span>
             <div className="flex h-16 w-12 items-center justify-center rounded border-2 border-dashed border-red-500 bg-red-500/15 shadow-[0_0_12px_rgba(239,68,68,0.5)]">
               <img
+                loading="lazy"
+                decoding="async"
                 src={realCarWhite}
                 alt="Sedan crossing red signal stop line"
                 className="w-14 max-w-none rotate-90 drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]"
@@ -90,6 +96,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
       {scenarioId === 'fire-smoke' && (
         <div className="relative h-full w-full overflow-hidden">
           <img
+            loading="lazy"
+            decoding="async"
             src={realFireWarehouse}
             alt="Warehouse loading bay CCTV showing early fire flames and rising dark smoke plume"
             className="h-full w-full object-cover"
@@ -115,6 +123,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
       {scenarioId === 'weapon-intrusion' && (
         <div className="relative h-full w-full overflow-hidden">
           <img
+            loading="lazy"
+            decoding="async"
             src={realWeaponCorridor}
             alt="Security corridor CCTV capture showing armed trespasser with handgun"
             className="h-full w-full object-cover"
@@ -142,6 +152,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
       {scenarioId === 'crowd-headcount' && (
         <div className="relative h-full w-full overflow-hidden">
           <img
+            loading="lazy"
+            decoding="async"
             src={realCrowdPlaza}
             alt="Overhead transit plaza CCTV capture with dense pedestrian crowd"
             className="h-full w-full object-cover brightness-95"
@@ -208,6 +220,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
       {scenarioId === 'littering-dumping' && (
         <div className="relative h-full w-full overflow-hidden">
           <img
+            loading="lazy"
+            decoding="async"
             src={realLitteringStreet}
             alt="Street corner CCTV showing pedestrian littering garbage bag on municipal curb"
             className="h-full w-full object-cover"
@@ -239,6 +253,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
       {scenarioId === 'dui-behavioral' && (
         <div className="relative h-full w-full overflow-hidden">
           <img
+            loading="lazy"
+            decoding="async"
             src={realDuiHighway}
             alt="Overhead night highway CCTV road texture"
             className="h-full w-full object-cover"
@@ -272,6 +288,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
           {/* Weaving real sedan over vertical night asphalt lanes */}
           <div className="ai-car-weave pointer-events-none absolute top-[24%] left-[44%] z-10 flex h-14 w-10 items-center justify-center rounded border-2 border-dashed border-amber-400 bg-amber-500/15 shadow-[0_0_12px_rgba(245,158,11,0.55)]">
             <img
+              loading="lazy"
+              decoding="async"
               src={realCarBlue}
               alt="Blue sedan weaving across highway divider"
               className="w-12 max-w-none -rotate-90 drop-shadow-[0_4px_8px_rgba(0,0,0,0.85)]"
@@ -286,6 +304,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
           <div className="grid h-full w-full grid-cols-2 gap-1">
             <div className="relative h-full w-full overflow-hidden">
               <img
+                loading="lazy"
+                decoding="async"
                 src={realWatchlistToll}
                 alt="Highway ANPR toll plaza camera capturing dark gray SUV"
                 className="h-full w-full object-cover object-[40%_62%]"
@@ -305,6 +325,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
 
             <div className="relative h-full w-full overflow-hidden">
               <img
+                loading="lazy"
+                decoding="async"
                 src={realSeatbeltMobile}
                 alt="Downstream intercept camera matching suspect vehicle and driver"
                 className="h-full w-full object-cover object-[48%_45%]"
