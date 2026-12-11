@@ -2,9 +2,11 @@ import { useState, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import PlatformOverview from './components/PlatformOverview'
+import VisionAndChallanSection from './components/VisionAndChallanSection'
 import CoreFeatures from './components/CoreFeatures'
 import HowItWorks from './components/HowItWorks'
 import SoftwareShowcase from './components/SoftwareShowcase'
+import VideoDemosSection from './components/VideoDemosSection'
 import EcosystemSection from './components/EcosystemSection'
 import UseCasesBenefits from './components/UseCasesBenefits'
 import SecurityReliability from './components/SecurityReliability'
@@ -45,9 +47,11 @@ export default function App() {
       <main>
         <Hero onZoom={setZoomItem} />
         <PlatformOverview onZoom={setZoomItem} />
+        <VisionAndChallanSection onZoom={setZoomItem} />
         <CoreFeatures onZoom={setZoomItem} />
         <HowItWorks onZoom={setZoomItem} />
         <SoftwareShowcase onZoom={setZoomItem} />
+        <VideoDemosSection />
         <EcosystemSection onZoom={setZoomItem} />
         <UseCasesBenefits onZoom={setZoomItem} />
         <SecurityReliability onZoom={setZoomItem} />

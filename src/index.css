@@ -95,3 +95,234 @@
   filter: brightness(1.06);
   transform: translateY(-1px);
 }
+
+@keyframes aiScanSweep {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  88% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+}
+
+@keyframes aiBoxPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes aiDashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes aiCarCross {
+  0% {
+    transform: translateY(22px);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(-14px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(22px);
+    opacity: 0.75;
+  }
+}
+
+@keyframes aiCarWeave {
+  0%,
+  100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  25% {
+    transform: translate(-18px, 14px) rotate(-8deg);
+  }
+  50% {
+    transform: translate(12px, 32px) rotate(9deg);
+  }
+  75% {
+    transform: translate(-14px, 50px) rotate(-6deg);
+  }
+}
+
+@keyframes aiFlameFlicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scaleY(1.09) scaleX(0.94);
+    opacity: 1;
+  }
+}
+
+@keyframes aiSmokeRise {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-7px) scale(1.1);
+    opacity: 0.5;
+  }
+}
+
+@keyframes aiCrowdBob {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(2.5px, -2.5px);
+  }
+}
+
+@keyframes aiTrashArc {
+  0% {
+    transform: translate(-68px, -50px) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  75% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0;
+  }
+}
+
+.ai-scanline {
+  animation: aiScanSweep 3.2s linear infinite;
+}
+
+.ai-pulse-box {
+  animation: aiBoxPulse 1.5s ease-in-out infinite;
+}
+
+.ai-dash-flow {
+  animation: aiDashFlow 1.2s linear infinite;
+}
+
+.ai-car-cross {
+  animation: aiCarCross 3.4s ease-in-out infinite;
+}
+
+.ai-car-weave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aiCarWeave 4s ease-in-out infinite;
+}
+
+.ai-flame {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: aiFlameFlicker 1.1s ease-in-out infinite;
+}
+
+.ai-smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aiSmokeRise 2.8s ease-in-out infinite;
+}
+
+.ai-crowd-bob {
+  animation: aiCrowdBob 2.4s ease-in-out infinite;
+}
+
+.ai-trash-arc {
+  animation: aiTrashArc 2.8s ease-in-out infinite;
+}
+
+@keyframes aiDriveRight {
+  0% {
+    left: -32%;
+  }
+  100% {
+    left: 108%;
+  }
+}
+
+@keyframes aiDriveLeft {
+  0% {
+    left: 108%;
+  }
+  100% {
+    left: -36%;
+  }
+}
+
+@keyframes aiRadarSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aiUnitMove {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(-54px, -24px);
+  }
+}
+
+.ai-drive-right {
+  animation: aiDriveRight 4.6s linear infinite;
+}
+
+.ai-drive-left {
+  animation: aiDriveLeft 5.4s linear infinite;
+}
+
+.ai-radar-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aiRadarSpin 4s linear infinite;
+}
+
+.ai-unit-move {
+  animation: aiUnitMove 3.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-scanline,
+  .ai-pulse-box,
+  .ai-dash-flow,
+  .ai-car-cross,
+  .ai-car-weave,
+  .ai-flame,
+  .ai-smoke,
+  .ai-crowd-bob,
+  .ai-trash-arc,
+  .ai-drive-right,
+  .ai-drive-left,
+  .ai-radar-spin,
+  .ai-unit-move {
+    animation: none;
+  }
+}

@@ -5,18 +5,18 @@ import ScreenshotFrame from './ScreenshotFrame'
 const PILLARS = [
   {
     icon: Radio,
-    title: 'Direct Citizen Intake',
-    text: 'Captures verified GPS coordinates, encrypted WebRTC audio (with GSM fallback), and scene media in seconds.',
+    title: 'Direct Citizen & CCTV Intake',
+    text: 'Captures verified GPS, encrypted WebRTC audio (with GSM fallback), scene media, and automated AI camera alerts in seconds.',
   },
   {
     icon: Layers,
-    title: 'Centralized CAD Dispatch',
-    text: 'Unifies live map monitoring, AI call summaries, offline voice tickets, and regional disaster broadcasts.',
+    title: 'Centralized CAD & Dialer Dispatch',
+    text: 'Unifies live map monitoring, Avyukta Dialer screen-pop, 3-way agency conferencing, AI call summaries, and disaster broadcasts.',
   },
   {
     icon: ShieldCheck,
-    title: 'Coordinated Field Response',
-    text: 'Routes incidents to verified Police, Fire, Hospital, and Rescue units with end-to-end audit visibility.',
+    title: 'Coordinated Field Response & Audit',
+    text: 'Routes incidents to verified Police, Fire, Hospital, and Rescue terminals on Android & iOS with SHA-256 audit visibility.',
   },
 ]
 

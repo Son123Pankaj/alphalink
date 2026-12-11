@@ -1,4 +1,7 @@
 import cadLiveMap from '../assets/screenshots/cad-live-map.png'
+import realSeatbeltMobile from '../assets/generated/real-seatbelt-mobile.jpg'
+import realWatchlistToll from '../assets/generated/real-watchlist-toll.jpg'
+import realRedLightIntersection from '../assets/generated/real-red-light-intersection.jpg'
 import cadVoiceTicket from '../assets/screenshots/cad-voice-ticket.png'
 import cadDisasterBroadcast from '../assets/screenshots/cad-disaster-broadcast.png'
 import adminIncidentAudit from '../assets/screenshots/admin-incident-audit.png'
@@ -20,11 +23,11 @@ import appOtpVerify from '../assets/screenshots/app-otp-verify.jpg'
 
 export const NAV_LINKS = [
   { label: 'Overview', href: '#overview' },
+  { label: 'AI Vision', href: '#ai-vision' },
   { label: 'Features', href: '#features' },
   { label: 'How It Works', href: '#how-it-works' },
   { label: 'Showcase', href: '#showcase' },
-  { label: 'Ecosystem', href: '#ecosystem' },
-  { label: 'Use Cases', href: '#use-cases' },
+  { label: 'Demos', href: '#demos' },
   { label: 'Security', href: '#security' },
 ]
 
@@ -189,52 +192,27 @@ export const WORKFLOW_STEPS = [
 
 export const SHOWCASE_TABS = [
   {
-    id: 'operator',
-    label: 'Operator CAD',
-    description: 'Real-time dispatch map, offline voice call ticketing, and geo-targeted disaster warnings.',
+    id: 'onboarding',
+    label: 'Before You Start',
+    description: 'First-launch permission disclosure, dual-role entry, and partner authentication screens.',
     items: [
       {
-        title: 'Live Incident & GPS Dispatch Map',
-        caption: 'Real-time active emergency counters, station overlays, and auto-refreshing GPS markers.',
-        image: cadLiveMap,
-        frame: 'landscape',
+        title: 'Before You Start — App Permissions',
+        caption: 'Clear first-download explanation of location, microphone, media, notification, and dialer usage.',
+        image: appBeforeStartPermissions,
+        frame: 'mobile',
       },
       {
-        title: 'Offline Voice Call Ticket Logger',
-        caption: 'Manual CAD ticket creation with landmark lookup and draggable OpenStreetMap pin.',
-        image: cadVoiceTicket,
-        frame: 'modal',
+        title: 'Role Selection (Citizen & Partner)',
+        caption: 'First-screen choice between citizen emergency OTP access and approved department sign-in.',
+        image: appRoleSelect,
+        frame: 'mobile',
       },
       {
-        title: 'Geo-Targeted Disaster Broadcast',
-        caption: 'Send hazard warnings, severity levels, and evacuation centers via FCM push + SMS.',
-        image: cadDisasterBroadcast,
-        frame: 'modal',
-      },
-    ],
-  },
-  {
-    id: 'admin',
-    label: 'Super Admin',
-    description: 'Incident lifecycle audits, 18-category breakdowns, KPI filters, and CSV/PDF reporting.',
-    items: [
-      {
-        title: 'Incident Lifecycle & AI Triage Audit',
-        caption: 'Unified view of ticket IDs, dispatched response units, AI call summaries, and resolution timelines.',
-        image: adminIncidentAudit,
-        frame: 'landscape',
-      },
-      {
-        title: 'Operational Performance & Exports',
-        caption: 'Timeframe-filtered KPIs with one-click CSV and PDF report export.',
-        image: adminReportAnalytics,
-        frame: 'landscape',
-      },
-      {
-        title: 'Emergency Category Breakdown',
-        caption: 'Visual distribution and incident volume ranking across 18 emergency categories.',
-        image: adminCategoryBreakdown,
-        frame: 'landscape',
+        title: 'Department Partner Sign-In',
+        caption: 'Dedicated credential login and onboarding portal for hospitals, police, fire, and rescue teams.',
+        image: appDepartmentLogin,
+        frame: 'mobile',
       },
     ],
   },
@@ -264,27 +242,52 @@ export const SHOWCASE_TABS = [
     ],
   },
   {
-    id: 'onboarding',
-    label: 'Before You Start',
-    description: 'First-launch permission disclosure, dual-role entry, and partner authentication screens.',
+    id: 'admin',
+    label: 'Super Admin',
+    description: 'Incident lifecycle audits, 18-category breakdowns, KPI filters, and CSV/PDF reporting.',
     items: [
       {
-        title: 'Role Selection (Citizen & Partner)',
-        caption: 'First-screen choice between citizen emergency OTP access and approved department sign-in.',
-        image: appRoleSelect,
-        frame: 'mobile',
+        title: 'Incident Lifecycle & AI Triage Audit',
+        caption: 'Unified view of ticket IDs, dispatched response units, AI call summaries, and resolution timelines.',
+        image: adminIncidentAudit,
+        frame: 'landscape',
       },
       {
-        title: 'Before You Start — App Permissions',
-        caption: 'Clear first-download explanation of location, microphone, media, notification, and dialer usage.',
-        image: appBeforeStartPermissions,
-        frame: 'mobile',
+        title: 'Operational Performance & Exports',
+        caption: 'Timeframe-filtered KPIs with one-click CSV and PDF report export.',
+        image: adminReportAnalytics,
+        frame: 'landscape',
       },
       {
-        title: 'Department Partner Sign-In',
-        caption: 'Dedicated credential login and onboarding portal for hospitals, police, fire, and rescue teams.',
-        image: appDepartmentLogin,
-        frame: 'mobile',
+        title: 'Emergency Category Breakdown',
+        caption: 'Visual distribution and incident volume ranking across 18 emergency categories.',
+        image: adminCategoryBreakdown,
+        frame: 'landscape',
+      },
+    ],
+  },
+  {
+    id: 'operator',
+    label: 'Operator CAD',
+    description: 'Real-time dispatch map, offline voice call ticketing, and geo-targeted disaster warnings.',
+    items: [
+      {
+        title: 'Live Incident & GPS Dispatch Map',
+        caption: 'Real-time active emergency counters, station overlays, and auto-refreshing GPS markers.',
+        image: cadLiveMap,
+        frame: 'landscape',
+      },
+      {
+        title: 'Offline Voice Call Ticket Logger',
+        caption: 'Manual CAD ticket creation with landmark lookup and draggable OpenStreetMap pin.',
+        image: cadVoiceTicket,
+        frame: 'modal',
+      },
+      {
+        title: 'Geo-Targeted Disaster Broadcast',
+        caption: 'Send hazard warnings, severity levels, and evacuation centers via FCM push + SMS.',
+        image: cadDisasterBroadcast,
+        frame: 'modal',
       },
     ],
   },
@@ -479,5 +482,367 @@ export const ONBOARDING_SCREENS = [
     title: '6-Digit OTP Verification',
     caption: 'Confirms a verified phone number before an emergency request can be submitted.',
     image: appOtpVerify,
+  },
+]
+
+export const HERO_KPI_BADGES = [
+  { value: '<150ms', label: 'Edge AI Inference' },
+  { value: '99.5%', label: 'Camera SLA Uptime' },
+  { value: '<30 Sec', label: '911 CAD Dispatch' },
+  { value: '4-Stage', label: 'Factory Device Audit' },
+]
+
+export const LIVEFEED_MODES = [
+  {
+    id: 'outdoor-anpr',
+    label: '1. Outdoor Traffic & ANPR',
+    pipeline: 'RTSP → FFmpeg → MediaMTX → NVIDIA Edge → Command Wall',
+    status: 'Advisory AI + Human Verification Enabled',
+    detections: [
+      { tag: 'CAM_01 · CABIN OCR', label: 'ANPR: RJ14 CO 9876 · No Seatbelt', severity: 'alert' },
+      { tag: 'SIGNAL_JN_04 · RADAR', label: 'Speed: 44 KM/H · Signal OK', severity: 'ok' },
+    ],
+  },
+  {
+    id: 'sos-radar',
+    label: '2. 911 SOS & Crowd Radar',
+    pipeline: 'Android/iOS SOS → Auto-GPS + Media → Avyukta Dialer → CAD Map',
+    status: 'WebRTC VoIP + GSM Fallback Active',
+    detections: [
+      { tag: '911 SOS · #INC-2026-084', label: 'GPS Locked · Nearest Unit 1.4 km (2m)', severity: 'alert' },
+      { tag: 'CROWD RADAR · ZONE B', label: 'Headcount: 1,428 · 3.8/m² Diversion Ready', severity: 'ok' },
+    ],
+  },
+  {
+    id: 'indoor-hrms',
+    label: '3. Indoor HRMS & Factory',
+    pipeline: 'Indoor IP CCTV → Face & Dwell AI → Payroll / 4-Stage QC Vault',
+    status: 'Floor Occupancy: 88% Live (44 / 50 Present)',
+    detections: [
+      { tag: 'DESK #101 · ACTIVE', label: 'Task: 4h 30m · Phone Distraction: 0m', severity: 'ok' },
+      { tag: 'LINE B · STAGE 4 QC', label: 'Device Audit: PCB → Sub-Assembly → Burn-In → 100% QC', severity: 'ok' },
+    ],
+  },
+]
+
+export const OUTDOOR_VISION_SCENARIOS = [
+  {
+    id: 'seatbelt-mobile',
+    badge: 'CABIN VISION + ANPR',
+    alertTag: 'NO SEATBELT + MOBILE [98.4%]',
+    cameraId: 'CAM_01 · CABIN OCR LIVE',
+    title: 'Seat Belt & Mobile Usage While Driving',
+    description:
+      'Through-windshield AI flags unfastened seatbelts and handheld phone use with instant license plate binding.',
+  },
+  {
+    id: 'red-light-speed',
+    badge: 'SIGNAL SYNC + RADAR',
+    alertTag: 'RED LIGHT + 86 KM/H [LIMIT 50]',
+    cameraId: 'SIGNAL_JN_04 · RLVD + RADAR',
+    title: 'Red Light Crossing & Speed Detection',
+    description:
+      'Synchronizes with red signal phases and virtual speed traps to capture stop-line jumps and overspeeding.',
+  },
+  {
+    id: 'fire-smoke',
+    badge: 'HAZARD & DISASTER AI',
+    alertTag: 'FIRE & SMOKE DETECTED [98.4%]',
+    cameraId: 'CAM_07 · EARLY FIRE VISION',
+    title: 'Early Fire & Smoke Plume Detection',
+    description:
+      'Detects nascent flame signatures and rising smoke plumes within seconds to alert Fire Brigade & 911 CAD.',
+  },
+  {
+    id: 'weapon-intrusion',
+    badge: 'CRITICAL THREAT AI',
+    alertTag: 'WEAPON DETECTED · P1 ESCALATE',
+    cameraId: 'TRANSIT_GATE_02 · ARMED ALERT',
+    title: 'Weapon Detection & Intrusion',
+    description:
+      'Identifies brandished firearms or bladed weapons at stations, campuses, and restricted perimeters for instant dispatch.',
+  },
+  {
+    id: 'crowd-headcount',
+    badge: 'CROWD & MOBILITY AI',
+    alertTag: 'HEADCOUNT: 1,428 · 3.8/m²',
+    cameraId: 'DIVERSION ROUTE B ACTIVE',
+    title: 'Crowd Head Count & Diversion Predictions',
+    description:
+      'Real-time head counting and density heatmaps for rallies, festivals, and predictive traffic diversion routing.',
+  },
+  {
+    id: 'littering-dumping',
+    badge: 'SMART MUNICIPAL AI',
+    alertTag: 'LITTERING DETECTED · SWACHH AI',
+    cameraId: 'WARD_ZONE_09 · CIVIC',
+    title: 'Public Littering & Illegal Dumping',
+    description:
+      'Tracks object-throw trajectories from pedestrians or vehicles and links vehicle plates to municipal penalty notices.',
+  },
+  {
+    id: 'dui-behavioral',
+    badge: 'BEHAVIORAL TRAFFIC AI',
+    alertTag: 'ERRATIC / DUI PATTERN · NAKABANDI',
+    cameraId: 'CORRIDOR_03 · CHECKPOINT',
+    title: 'Drink & Drive Behavioral Flagging',
+    description:
+      'Flags erratic lane weaving, wrong-way driving, and sudden speed drops to alert downstream breathalyzer checkpoints.',
+  },
+  {
+    id: 'watchlist-reid',
+    badge: 'WATCHLIST & RE-ID ENGINE',
+    alertTag: 'SUSPECT RE-ID [94.2%] + STOLEN PLATE',
+    cameraId: 'ANPR_GATE_12 · INTERCEPT',
+    title: 'Criminal Tracking & Stolen Vehicle ANPR',
+    description:
+      'Cross-camera person Re-ID and fuzzy-match ANPR blacklist alerts trace stolen vehicles and wanted suspects across zones.',
+  },
+]
+
+export const ECHALLAN_STAGES = [
+  {
+    step: '01',
+    title: 'AI Vision & ANPR',
+    points: ['Seatbelt / Phone / RLVD', 'Speed Radar & Helmet', 'OCR Plate Extraction', 'SHA-256 Evidence Clip'],
+    badge: 'Edge Latency <150ms',
+  },
+  {
+    step: '02',
+    title: 'Vahan & Sarathi API',
+    points: ['NIC Central RTO Lookup', 'Vehicle Class & Owner', 'Registered Mobile No.', 'Driving Licence Binding'],
+    badge: 'TLS 1.3 Encrypted API',
+  },
+  {
+    step: '03',
+    title: 'Human Review & Fine',
+    points: ['Operator Snapshot Audit', 'MV Act Section Rule Map', 'Official E-Challan PDF', 'Unique Challan ID Gen'],
+    badge: 'Zero False-Positive Gate',
+  },
+  {
+    step: '04',
+    title: 'Omnichannel Notice',
+    points: ['Instant SMS Payment Link', 'WhatsApp Proof + PDF', 'mParivahan & DigiLocker', 'AI Voice Call Reminder'],
+    badge: 'Avyukta WhatsApp + IVR',
+  },
+  {
+    step: '05',
+    title: 'UPI / Portal Settlement',
+    points: ['1-Click UPI / NetBanking', 'eChallan.parivahan.nic.in', 'Instant Digital Receipt', 'Auto-Clear RTO Hold'],
+    badge: '60-Day Standard Window',
+  },
+  {
+    step: '06',
+    title: 'RC Lock & Virtual Court',
+    points: ['Auto-Transfer at 60 Days', 'Virtual Court Summons', '120-Day RC/NOC Freeze', 'Fitness/Permit Block'],
+    badge: 'Automated Legal Escalation',
+  },
+]
+
+export const RAJASTHAN_BENCHMARKS = [
+  {
+    label: 'MoRTH / PIB 5-Yr Total',
+    value: '58.56 Lakh',
+    detail: '58,55,678 E-Challans Issued',
+    source: 'pib.gov.in (Rajya Sabha Data)',
+    href: 'https://pib.gov.in',
+  },
+  {
+    label: '5-Yr Realized Revenue',
+    value: '₹1,393.48 Cr',
+    detail: '~₹278.7 Cr / Year Avg. Collected',
+    source: 'echallan.parivahan.nic.in',
+    href: 'https://echallan.parivahan.nic.in',
+  },
+  {
+    label: '2025 Annual Challans',
+    value: '34.56 Lakh',
+    detail: '27.61L Police + 6.95L Transport Dept',
+    source: 'Rajasthan Assembly / gomechanic.in',
+    href: 'https://gomechanic.in',
+  },
+  {
+    label: '2026 E-Detection Gap',
+    value: '91.4% Pending',
+    detail: '1.79L Paid (₹77 Cr) of 20.83L Issued',
+    source: 'bhaskar.com (Transport HQ)',
+    href: 'https://www.bhaskar.com',
+  },
+]
+
+export const RAJASTHAN_VIOLATION_BREAKDOWN = [
+  { rank: '1', label: 'Overspeeding', volume: '12.06 Lakh', share: 43.7 },
+  { rank: '2', label: 'Red Light, Mobile & Lane', volume: '7.67 Lakh', share: 27.8 },
+  { rank: '3', label: 'Riding Without Helmet', volume: '5.23 Lakh', share: 18.9 },
+  { rank: '4', label: 'No Seat-Belt', volume: '1.96 Lakh', share: 7.1 },
+  { rank: '5', label: 'Drunk Driving', volume: '0.69 Lakh', share: 2.5 },
+]
+
+export const RAJASTHAN_BENCHMARK_PROMPT =
+  '[INDICATOR PROMPT — RAJASTHAN E-CHALLAN BENCHMARK]: Per MoRTH Rajya Sabha data (pib.gov.in / echallan.parivahan.nic.in), Rajasthan recorded 58,55,678 e-challans and ₹1,393.48 Cr revenue over 5 years (~₹278.7 Cr/yr). Per Rajasthan Assembly 2025 data (gomechanic.in), 34.56 lakh challans were issued (27.61L Police + 6.95L Transport: 12.06L overspeeding, 5.23L helmet, 1.96L seatbelt, 0.69L drunk driving). Per Rajasthan Transport HQ E-Detection figures (bhaskar.com), out of 20.83 lakh e-detection challans generated, only 1.79 lakh (8.6%, ₹77 Cr) were paid while 19.04+ lakh (91.4%) remain pending (3.73+ lakh in Jaipur RTO-I & II). Deploying Avyukta 24x7 AI CCTV/ANPR + Automated WhatsApp/IVR Recovery & 120-Day RC Lock workflows targets an indicative 45%–65% disposal rate (~₹380 Cr–₹620+ Cr/yr indicative recovery).'
+
+export const FACTORY_AUDIT_STAGES = [
+  { stage: 'Stage 1: 25%', label: 'PCB & Chassis Scan', tone: 'sky' },
+  { stage: 'Stage 2: 50%', label: 'Sub-Assembly Dwell', tone: 'indigo' },
+  { stage: 'Stage 3: 75%', label: 'Burn-In & PPE Check', tone: 'amber' },
+  { stage: 'Stage 4: 100%', label: 'Final QC & Dispatch', tone: 'emerald' },
+]
+
+export const SIMULATOR_REGIONS = [
+  {
+    id: 'rajasthan',
+    label: 'Full Rajasthan',
+    baselineVolume: '20.83 Lakh / yr',
+    baselineNote: 'E-Detection Challans Generated · Disposal: 8.6% · Realized: ₹77 Cr',
+    proposedVolume: '52.0+ Lakh / yr',
+    proposedNote: '24×7 AI CCTV + ANPR + Signal AI · Disposal: 55% (Indicative) · Projected: ₹540+ Cr / yr',
+    currentRevenue: '₹77 Cr',
+    projectedRevenue: '₹540+ Cr (Indicative)',
+  },
+  {
+    id: 'jaipur',
+    label: 'Jaipur RTO (I & II)',
+    baselineVolume: '4.10+ Lakh / yr',
+    baselineNote: '3.73+ Lakh E-Detection Challans Pending Recovery in Jaipur RTO-I & II',
+    proposedVolume: '12.5+ Lakh / yr',
+    proposedNote: 'Junction RLVD + Cabin OCR + Automated WhatsApp/IVR 120-Day RC Lock Recovery',
+    currentRevenue: '₹18 Cr',
+    projectedRevenue: '₹135+ Cr (Indicative)',
+  },
+  {
+    id: 'jodhpur-udaipur',
+    label: 'Jodhpur / Udaipur',
+    baselineVolume: '3.40+ Lakh / yr',
+    baselineNote: 'Highway Speed Radar & City Corridor E-Detection Backlog',
+    proposedVolume: '9.8+ Lakh / yr',
+    proposedNote: 'Corridor ANPR + Helmet/Seatbelt AI + Instant UPI Notice Settlement',
+    currentRevenue: '₹14 Cr',
+    projectedRevenue: '₹105+ Cr (Indicative)',
+  },
+]
+
+export const INDOOR_HRMS_ITEMS = [
+  {
+    step: '01',
+    title: 'Contactless Face Attendance',
+    description:
+      'Auto-logs check-in/out at entry gates & bays with zero buddy-punching and direct sync to Avyukta Payroll.',
+  },
+  {
+    step: '02',
+    title: 'Seat Dwell & Task Time',
+    description:
+      'Polygon geofencing over desks & workstations tracks exact active task time vs. idle/break time against 6.5-hr daily targets.',
+  },
+  {
+    step: '03',
+    title: 'Phone Distraction & Occupancy',
+    description:
+      'Detects unauthorized smartphone usage on production lines and monitors live floor occupancy heatmaps.',
+  },
+  {
+    step: '04',
+    title: '4-Stage Factory Device Audit',
+    description:
+      'Tracks physical assets & assemblies across Stage 1 (25% PCB Scan) → Stage 2 (50% Sub-Assembly) → Stage 3 (75% Burn-In & PPE) → Stage 4 (100% Final QC).',
+  },
+]
+
+export const HARDWARE_PIPELINE = [
+  { stage: '01', title: 'ANPR & IP CCTV', spec: 'RTSP / ONVIF Streams' },
+  { stage: '02', title: 'NVIDIA Edge AI', spec: 'Jetson Orin / Xavier' },
+  { stage: '03', title: 'GPU Central Server', spec: '24-Core DC / RTX 4090' },
+  { stage: '04', title: 'Avyukta SSO', spec: 'Web + Android & iOS' },
+]
+
+export const GIS_SCENARIOS = [
+  {
+    id: 'citizen-sos',
+    label: '911 Citizen SOS',
+    incidentId: '#INC-2026-084',
+    summary: 'GPS Locked · Nearest Unit: 1.4 km (2m)',
+    activeFlow: 'Citizen Mobile App 1-Tap SOS → Auto-GPS + Photo/Audio → 911 Dialer Screen-Pop',
+    unit: 'PATROL / EMS UNIT #04',
+    camera: 'ANPR CAM #12',
+    sla: 'Dispatch SLA: <30 Seconds',
+  },
+  {
+    id: 'stolen-vehicle',
+    label: 'Stolen Vehicle Intercept',
+    incidentId: '#ANPR-2026-119',
+    summary: 'Watchlist Match [94.2%] · Corridor Intercept Armed',
+    activeFlow: 'ANPR Gate Blacklist Hit → Live CAD Map Pin → Nearest PCR Van 3-Way Dispatch',
+    unit: 'PCR INTERCEPTOR #09',
+    camera: 'HIGHWAY ANPR #07',
+    sla: 'Edge Alert: <150ms',
+  },
+  {
+    id: 'traffic-diversion',
+    label: 'Traffic Diversion',
+    incidentId: '#CROWD-2026-031',
+    summary: 'Density 3.8/m² · Diversion Route B Recommended',
+    activeFlow: 'Crowd Headcount Heatmap → Signal Sync & Barangay FCM+SMS Public Safety Advisory',
+    unit: 'TRAFFIC CONTROL #02',
+    camera: 'JUNCTION CAM #04',
+    sla: 'Live Telemetry Sync',
+  },
+]
+
+export const DIALER_CAPABILITIES = [
+  {
+    title: 'Avyukta Predictive & Inbound Dialer',
+    detail: 'Instant caller screen-pop showing verified mobile number, GPS coordinates, and prior incident history.',
+  },
+  {
+    title: '1-Click Warm Transfer & 3-Way Conference',
+    detail: 'Bridge citizens directly with Police, Fire Brigade, Hospital/EMS, or Rescue units in one click.',
+  },
+  {
+    title: 'Extended Medical Profile & Allergies',
+    detail: 'Shares citizen blood group, allergies, medical notes, and emergency contacts upon SOS confirmation.',
+  },
+  {
+    title: 'SHA-256 Evidence Vault',
+    detail: 'Cryptographically hashes recorded voice calls, CCTV clips, and uploaded media for immutable audit trails.',
+  },
+]
+
+export const DRIVE_VIDEO_DEMOS = [
+  {
+    id: '911-sos-video',
+    badge: '911 MOBILE SOS WALKTHROUGH',
+    title: '911 Citizen SOS App & GPS Alert Flow',
+    description:
+      'See one-tap SOS raising on Android & iOS, live GPS capture, and instant Command Center agent screen-pop.',
+    fileName: '911_SOS.mp4',
+    platformTag: 'iOS + Android + CAD',
+    duration: '01:42',
+    posterImage: cadLiveMap,
+    secondaryImage: appSosHome,
+    previewKind: 'mobile-cad',
+    driveId: '1PyEvaSZx4V_gvWdJqFRobo1SlLoB8EK1',
+    driveUrl: 'https://drive.google.com/file/d/1PyEvaSZx4V_gvWdJqFRobo1SlLoB8EK1/view',
+    previewUrl: 'https://drive.google.com/file/d/1PyEvaSZx4V_gvWdJqFRobo1SlLoB8EK1/preview',
+  },
+  {
+    id: 'avy-command-video',
+    badge: 'AI COMMAND CENTER DEMO',
+    title: 'Avyukta AI CCTV Video Wall & Dispatch Console',
+    description:
+      'Live multi-camera RTSP streaming, ANPR plate deconvolution, alert verification, and department dispatch.',
+    fileName: 'avy command center.mp4',
+    platformTag: 'LiveFeed™ Video Wall',
+    duration: '02:18',
+    posterImage: realWatchlistToll,
+    camFrames: [
+      { label: 'CAM_01 • CABIN OCR', img: realSeatbeltMobile },
+      { label: 'CAM_02 • TOLL ANPR', img: realWatchlistToll },
+      { label: 'CAM_03 • RLVD RADAR', img: realRedLightIntersection },
+      { label: 'CAD • LIVE DISPATCH', img: cadLiveMap },
+    ],
+    previewKind: 'cctv-wall',
+    driveId: '11PI081yH_42nwkDgHQx0y5Vt5FPpiuob',
+    driveUrl: 'https://drive.google.com/file/d/11PI081yH_42nwkDgHQx0y5Vt5FPpiuob/view?usp=drivesdk',
+    previewUrl: 'https://drive.google.com/file/d/11PI081yH_42nwkDgHQx0y5Vt5FPpiuob/preview',
   },
 ]

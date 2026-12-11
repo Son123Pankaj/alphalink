@@ -8,7 +8,7 @@ import {
   PieChart,
   FileSpreadsheet,
 } from 'lucide-react'
-import { CORE_FEATURES } from '../data/siteContent'
+import { CORE_FEATURES, DIALER_CAPABILITIES } from '../data/siteContent'
 import ScreenshotFrame from './ScreenshotFrame'
 
 const ICON_MAP = {
@@ -74,6 +74,23 @@ export default function CoreFeatures({ onZoom }) {
               </article>
             )
           })}
+        </div>
+
+        <div className="mt-8 rounded-2xl border border-[var(--line)] bg-[var(--card2)] p-5 shadow-xs sm:p-6">
+          <p className="text-xs font-bold tracking-wider text-[var(--gold)] uppercase">
+            Avyukta Dialer, Helpline &amp; Evidence Vault
+          </p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {DIALER_CAPABILITIES.map((cap) => (
+              <div
+                key={cap.title}
+                className="rounded-xl border border-[var(--line)] bg-[var(--bg)] p-4"
+              >
+                <h3 className="text-sm font-semibold text-[var(--text)]">{cap.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">{cap.detail}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

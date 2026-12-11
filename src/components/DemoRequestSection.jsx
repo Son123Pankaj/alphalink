@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { CheckCircle2, Send } from 'lucide-react'
+import { CheckCircle2, Send, ExternalLink, MessageCircle } from 'lucide-react'
+
+const WHATSAPP_NUMBER = '918560000600'
 
 const INITIAL_FORM = {
   name: '',
@@ -28,6 +30,17 @@ function validateForm(values) {
   return errors
 }
 
+function buildWhatsAppUrl(payload) {
+  const lines = [
+    '*911 Command Center — New Demo Request*',
+    `Name: ${payload.name}`,
+    `Business Email: ${payload.email}`,
+    `Organization: ${payload.organization}`,
+    `Message: ${payload.message || 'Interested in a live 911 Command Center & AI Vision walkthrough.'}`,
+  ]
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`
+}
+
 export default function DemoRequestSection() {
   const [formData, setFormData] = useState(INITIAL_FORM)
   const [errors, setErrors] = useState({})
@@ -41,23 +54,35 @@ export default function DemoRequestSection() {
     }
   }
 
-  // Prepared for future API integration (e.g., POST to a configured backend endpoint).
-  const handleSubmit = (e) => {
-    e.preventDefault()
+  const submitToWhatsApp = () => {
     const validationErrors = validateForm(formData)
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors)
       return
     }
 
-    setErrors({})
-    setSubmittedPayload({
+    const cleanPayload = {
       name: formData.name.trim(),
       email: formData.email.trim(),
       organization: formData.organization.trim(),
       message: formData.message.trim(),
-    })
+    }
+    const whatsappUrl = buildWhatsAppUrl(cleanPayload)
+
+    setErrors({})
+    setSubmittedPayload({ ...cleanPayload, whatsappUrl })
     setFormData(INITIAL_FORM)
+
+    try {
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+    } catch {
+      // Fallback button in confirmation state allows manual trigger if blocked
+    }
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    submitToWhatsApp()
   }
 
   return (
@@ -94,26 +119,61 @@ export default function DemoRequestSection() {
 
           <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-6 lg:col-span-7">
             {submittedPayload ? (
-              <div className="py-6 text-center" role="status" aria-live="polite">
+              <div className="py-4 text-center" role="status" aria-live="polite">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--green)]">
                   <CheckCircle2 className="h-6 w-6" />
                 </div>
                 <h3 className="mt-4 text-lg font-bold text-[var(--text)]">
                   Demo Request Details Validated
                 </h3>
-                <p className="mx-auto mt-2 max-w-md text-sm text-[var(--muted)]">
-                  Thank you, <span className="font-semibold text-[var(--text)]">{submittedPayload.name}</span>. Your
-                  inquiry for{' '}
+                <p className="mx-auto mt-2 max-w-lg text-sm text-[var(--muted)]">
+                  Thank you, <span className="font-semibold text-[var(--text)]">{submittedPayload.name}</span>. All details for{' '}
                   <span className="font-semibold text-[var(--text)]">{submittedPayload.organization}</span>{' '}
-                  has been recorded in this preview form (backend API endpoint not yet connected).
+                  are ready to send on WhatsApp to{' '}
+                  <span className="font-semibold text-[var(--text)]">+91 85600 00600</span>.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmittedPayload(null)}
-                  className="mt-6 inline-flex items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--card2)] px-4 py-2 text-sm font-semibold text-[var(--text)] transition hover:border-[var(--accent-border)] hover:text-[var(--gold)]"
-                >
-                  Submit Another Inquiry
-                </button>
+
+                <div className="mx-auto mt-4 max-w-lg rounded-xl border border-[var(--line)] bg-[var(--card2)] p-4 text-left text-xs text-[var(--muted)]">
+                  <p>
+                    <span className="font-semibold text-[var(--text)]">Name:</span>{' '}
+                    {submittedPayload.name}
+                  </p>
+                  <p className="mt-1">
+                    <span className="font-semibold text-[var(--text)]">Email:</span>{' '}
+                    {submittedPayload.email}
+                  </p>
+                  <p className="mt-1">
+                    <span className="font-semibold text-[var(--text)]">Organization:</span>{' '}
+                    {submittedPayload.organization}
+                  </p>
+                  {submittedPayload.message && (
+                    <p className="mt-1">
+                      <span className="font-semibold text-[var(--text)]">Message:</span>{' '}
+                      {submittedPayload.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={submittedPayload.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="theme-btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Send on WhatsApp (+91 85600 00600)</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setSubmittedPayload(null)}
+                    className="inline-flex items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--card2)] px-4 py-2.5 text-sm font-semibold text-[var(--text)] transition hover:border-[var(--accent-border)] hover:text-[var(--gold)]"
+                  >
+                    Submit Another Inquiry
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -226,13 +286,24 @@ export default function DemoRequestSection() {
                   )}
                 </div>
 
-                <button
-                  type="submit"
-                  className="theme-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-2 sm:w-auto"
-                >
-                  <Send className="h-4 w-4" />
-                  Request a Demo
-                </button>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="submit"
+                    className="theme-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-2 sm:w-auto"
+                  >
+                    <Send className="h-4 w-4" />
+                    <span>Request a Demo</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={submitToWhatsApp}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--accent-border)] bg-[var(--card2)] px-4 py-3 text-sm font-semibold text-[var(--gold)] transition hover:bg-[var(--accent-soft)] sm:w-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Send on WhatsApp (+91 85600 00600)</span>
+                  </button>
+                </div>
               </form>
             )}
           </div>

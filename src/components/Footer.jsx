@@ -4,27 +4,28 @@ const AVYUKTA_MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=Between+Mahadev+Mandir+and+Kirana,+Bharat+Mata+Circle,+Avyukta+Intellicall+A-26,+Laxminarayan+Vihar,+Vande+Mataram+Marg,+near+Kotecha+Building,+Jaipur,+Rajasthan+302020'
 
 const PLATFORM_LINKS = [
+  { label: 'Outdoor AI Vision', href: '#ai-vision' },
+  { label: 'E-Challan Flow', href: '#ai-vision' },
+  { label: 'Indoor AI HRMS', href: '#ai-vision' },
   { label: 'Live CAD Map', href: '#features' },
   { label: 'AI Call Triage', href: '#features' },
   { label: 'Voice Ticketing', href: '#features' },
   { label: 'Disaster Broadcast', href: '#features' },
   { label: 'WebRTC + GSM', href: '#features' },
-  { label: 'Media Reports', href: '#features' },
   { label: '18-Cat Analytics', href: '#features' },
   { label: 'CAD Exports', href: '#features' },
   { label: 'Partner Terminal', href: '#ecosystem' },
   { label: 'Citizen SOS App', href: '#ecosystem' },
-  { label: 'Shift Roster', href: '#security' },
-  { label: 'Audit Trail', href: '#security' },
 ]
 
 const REFERENCE_LINKS = [
   { label: 'Overview', href: '#overview' },
+  { label: 'AI Vision Suite', href: '#ai-vision' },
   { label: 'Core Features', href: '#features' },
   { label: 'How It Works', href: '#how-it-works' },
   { label: 'Software Showcase', href: '#showcase' },
-  { label: 'Ecosystem', href: '#ecosystem' },
-  { label: 'Use Cases', href: '#use-cases' },
+  { label: 'Video Demos', href: '#demos' },
+  { label: 'Ecosystem & GIS', href: '#ecosystem' },
   { label: 'Security & Audit', href: '#security' },
   { label: 'App Permissions', href: '#app-onboarding' },
   { label: 'Request a Demo', href: '#demo' },
@@ -55,7 +56,9 @@ export default function Footer() {
 
             <div className="grid gap-7 sm:grid-cols-12">
               <div className="sm:col-span-5">
-                <h2 className="text-base font-bold text-[var(--text)]">911 Command Center</h2>
+                <h2 className="text-base font-bold text-[var(--text)]">
+                  Avyukta 911 Command Center
+                </h2>
                 <div className="mt-2 h-0.5 w-8 rounded-full bg-[var(--gold)]" />
                 <p className="mt-4 text-xs leading-relaxed text-[var(--muted)] sm:text-[13px]">
                   Unified emergency dispatch and public safety platform connecting{' '}
