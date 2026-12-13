@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react'
 import {
   Activity,
-  ArrowDown,
   ArrowRight,
   BellRing,
   CheckCircle2,
+  ChevronDown,
   ClipboardCheck,
   Siren,
   Smartphone,
@@ -20,10 +20,11 @@ export default function HowItWorks({ onZoom }) {
   const [activeIndex, setActiveIndex] = useState(0)
   const detailRef = useRef(null)
   const current = WORKFLOW_STEPS[activeIndex]
+  const CurrentIcon = ICON_MAP[current.icon]
 
   const selectStep = (idx) => {
     setActiveIndex(idx)
-    // On small screens the detail panel sits below all six cards.
+    // On tablets the detail panel sits below all six cards.
     if (window.matchMedia('(max-width: 1023px)').matches) {
       detailRef.current?.scrollIntoView()
     }
@@ -40,12 +41,46 @@ export default function HowItWorks({ onZoom }) {
           behind it.
         </SectionHeading>
 
-        <ol className="mt-10 grid gap-7 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
+        {/* Phones: a dropdown replaces the step cards and drives the same detail panel */}
+        <div className="mt-8 sm:hidden">
+          <label
+            htmlFor="workflow-step"
+            className="mb-2 block text-sm font-semibold text-[var(--text)]"
+          >
+            Select a step
+          </label>
+          <div className="relative">
+            <CurrentIcon
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-[var(--accent)]"
+            />
+            <select
+              id="workflow-step"
+              value={activeIndex}
+              onChange={(e) => setActiveIndex(Number(e.target.value))}
+              className="w-full cursor-pointer appearance-none truncate rounded-xl border border-[var(--accent)] bg-[var(--card2)] py-3.5 pr-11 pl-12 text-base font-semibold text-[var(--text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            >
+              {WORKFLOW_STEPS.map((item, idx) => (
+                <option
+                  key={item.step}
+                  value={idx}
+                  className="bg-[var(--card2)] text-[var(--text)]"
+                >
+                  {`${idx + 1}. ${item.title}`}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 right-4 h-5 w-5 -translate-y-1/2 text-[var(--accent)]"
+            />
+          </div>
+        </div>
+
+        <ol className="mt-10 hidden gap-7 sm:grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
           {WORKFLOW_STEPS.map((item, idx) => {
             const isActive = idx === activeIndex
             const Icon = ICON_MAP[item.icon]
-            const arrow =
-              'pointer-events-none absolute h-5 w-5 text-[var(--accent)]'
             return (
               <li key={item.step} className="relative">
                 <button
@@ -80,20 +115,14 @@ export default function HowItWorks({ onZoom }) {
                   </span>
                 </button>
 
-                {/* Connectors follow the reading order of the 1, 2 and 3 column layouts */}
+                {/* Connectors follow the reading order of the 2 and 3 column layouts */}
                 {idx < LAST && (
-                  <>
-                    <ArrowDown
-                      aria-hidden="true"
-                      className={`${arrow} -bottom-6 left-1/2 -translate-x-1/2 sm:hidden`}
-                    />
-                    <ArrowRight
-                      aria-hidden="true"
-                      className={`${arrow} top-1/2 -right-[26px] hidden -translate-y-1/2 ${
-                        idx % 2 === 0 ? 'sm:block' : ''
-                      } ${idx % 3 === 2 ? 'lg:hidden' : 'lg:block'}`}
-                    />
-                  </>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute top-1/2 -right-[26px] hidden h-5 w-5 -translate-y-1/2 text-[var(--accent)] ${
+                      idx % 2 === 0 ? 'sm:block' : ''
+                    } ${idx % 3 === 2 ? 'lg:hidden' : 'lg:block'}`}
+                  />
                 )}
               </li>
             )
@@ -102,9 +131,11 @@ export default function HowItWorks({ onZoom }) {
 
         <div
           ref={detailRef}
-          className="section-anchor mt-8 grid items-center gap-6 rounded-xl border border-[var(--line)] bg-[var(--card2)] p-5 sm:p-8 lg:grid-cols-12 lg:gap-10"
+          className={`section-anchor mt-5 grid overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--card2)] sm:mt-8 ${
+            current.crop ? 'xl:grid-cols-[3fr_5fr]' : 'lg:grid-cols-[5fr_7fr]'
+          }`}
         >
-          <div className="lg:col-span-5" aria-live="polite">
+          <div className="min-w-0 self-center p-5 sm:p-8 xl:py-6" aria-live="polite">
             <p className="text-sm font-semibold text-[var(--accent)]">
               Step {activeIndex + 1} of {WORKFLOW_STEPS.length}
             </p>
@@ -130,7 +161,14 @@ export default function HowItWorks({ onZoom }) {
             </div>
           </div>
 
-          <div className="flex min-w-0 items-center sm:min-h-[400px] lg:col-span-7">
+          {/* Wide dashboards set their own height so they show in full, and stack until xl */}
+          <div
+            className={`min-w-0 border-t border-[var(--line)] ${
+              current.crop
+                ? 'xl:border-t-0 xl:border-l'
+                : 'h-[340px] sm:h-[440px] lg:border-t-0 lg:border-l'
+            }`}
+          >
             <ScreenshotFrame
               key={current.step}
               src={current.image}
@@ -138,7 +176,8 @@ export default function HowItWorks({ onZoom }) {
               title={`Step ${activeIndex + 1}: ${current.title}`}
               caption={current.summary}
               frame={current.frame}
-              tall
+              fill
+              crop={current.crop}
               onZoom={onZoom}
             />
           </div>

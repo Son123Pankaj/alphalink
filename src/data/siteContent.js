@@ -110,6 +110,8 @@ export const WORKFLOW_STEPS = [
     image: cadLiveMap,
     imageAlt: 'Live map of incidents and response stations with counts of active emergencies',
     frame: 'landscape',
+    // Skips the empty page margins inside the screenshot (image pixels)
+    crop: { width: 1917, height: 790, left: 132, right: 1776, top: 72, bottom: 744 },
   },
   {
     step: '04',
@@ -143,6 +145,7 @@ export const WORKFLOW_STEPS = [
     image: adminIncidentAudit,
     imageAlt: 'Incident history with assigned teams, status and resolution notes',
     frame: 'landscape',
+    crop: { width: 1906, height: 852, left: 38, right: 1870, top: 78, bottom: 852 },
   },
 ]
 
