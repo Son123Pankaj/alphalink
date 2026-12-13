@@ -1,56 +1,34 @@
-import { Layers, Radio, ShieldCheck } from 'lucide-react'
-import { OVERVIEW_ASSET } from '../data/siteContent'
+import { HelpCircle, Monitor, Users } from 'lucide-react'
+import { OVERVIEW_ASSET, OVERVIEW_POINTS } from '../data/siteContent'
 import ScreenshotFrame from './ScreenshotFrame'
+import SectionHeading from './SectionHeading'
 
-const PILLARS = [
-  {
-    icon: Radio,
-    title: 'Direct Citizen & CCTV Intake',
-    text: 'Captures verified GPS, encrypted WebRTC audio (with GSM fallback), scene media, and automated AI camera alerts in seconds.',
-  },
-  {
-    icon: Layers,
-    title: 'Centralized CAD & Dialer Dispatch',
-    text: 'Unifies live map monitoring, Avyukta Dialer screen-pop, 3-way agency conferencing, AI call summaries, and disaster broadcasts.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Coordinated Field Response & Audit',
-    text: 'Routes incidents to verified Police, Fire, Hospital, and Rescue terminals on Android & iOS with SHA-256 audit visibility.',
-  },
-]
+const ICON_MAP = { HelpCircle, Monitor, Users }
 
 export default function PlatformOverview({ onZoom }) {
   return (
     <section id="overview" className="section-anchor bg-[var(--bg)] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
-            <p className="text-xs font-bold tracking-wider text-[var(--gold)] uppercase">
-              Platform Overview
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
-              From Emergency Call to Verified Resolution in One System
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-[var(--muted)]">
-              Traditional dispatch workflows lose critical time when callers cannot share exact
-              locations, agencies operate in silos, and offline calls go untracked. 911 Command
-              Center replaces fragmented tools with a unified Computer-Aided Dispatch (CAD), mobile
-              SOS, and audit platform.
-            </p>
+          <div className="lg:col-span-6">
+            <SectionHeading eyebrow="Overview" title="One emergency management platform for your whole team">
+              Avyukta 911 Command Center is emergency dispatch and incident management software.
+              Operators use it to receive emergency reports, review the details, coordinate response
+              teams and monitor progress in one central system.
+            </SectionHeading>
 
-            <div className="mt-6 space-y-4">
-              {PILLARS.map((pillar) => {
-                const Icon = pillar.icon
+            <div className="mt-8 space-y-6">
+              {OVERVIEW_POINTS.map((point) => {
+                const Icon = ICON_MAP[point.icon]
                 return (
-                  <div key={pillar.title} className="flex items-start gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--gold)]">
-                      <Icon className="h-4 w-4" />
-                    </div>
+                  <div key={point.title} className="flex items-start gap-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
                     <div>
-                      <h3 className="text-sm font-semibold text-[var(--text)]">{pillar.title}</h3>
-                      <p className="mt-0.5 text-sm leading-relaxed text-[var(--muted)]">
-                        {pillar.text}
+                      <h3 className="text-lg font-semibold text-[var(--text)]">{point.title}</h3>
+                      <p className="mt-1 text-base leading-relaxed text-[var(--muted)]">
+                        {point.text}
                       </p>
                     </div>
                   </div>
@@ -59,21 +37,20 @@ export default function PlatformOverview({ onZoom }) {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-[var(--line)] bg-[var(--card2)] p-3 shadow-(--shadow)">
-              <ScreenshotFrame
-                src={OVERVIEW_ASSET.src}
-                alt={OVERVIEW_ASSET.alt}
-                title="Incident Lifecycle & Resolution Audit Trail"
-                caption={OVERVIEW_ASSET.caption}
-                frame="landscape"
-                onZoom={onZoom}
-              />
-              <p className="mt-2.5 px-1 text-xs font-medium text-[var(--muted)]">
-                {OVERVIEW_ASSET.caption}
-              </p>
-            </div>
-          </div>
+          <figure className="lg:col-span-6">
+            <ScreenshotFrame
+              src={OVERVIEW_ASSET.src}
+              alt={OVERVIEW_ASSET.alt}
+              title={OVERVIEW_ASSET.title}
+              caption={OVERVIEW_ASSET.caption}
+              frame="landscape"
+              tall
+              onZoom={onZoom}
+            />
+            <figcaption className="mt-3 text-sm text-[var(--muted)]">
+              {OVERVIEW_ASSET.caption}
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

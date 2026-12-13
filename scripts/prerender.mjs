@@ -24,6 +24,11 @@ const siteUrl = String(process.env.SITE_URL ?? config.siteUrl ?? '')
   .trim()
   .replace(/\/+$/, '')
 
+if (/^https?:\/\/(localhost|127\.|0\.0\.0\.0|\[::1\])/i.test(siteUrl)) {
+  throw new Error(
+    `siteUrl "${siteUrl}" is a local development address. Search engines cannot reach it, so it must not be used as the canonical URL. Use the public https:// domain the site will be served from.`,
+  )
+}
 if (siteUrl && !/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(siteUrl)) {
   throw new Error(
     `siteUrl must be an https origin with no path, e.g. https://example.com (got "${siteUrl}")`,
@@ -64,7 +69,7 @@ const description = decode(html.match(/<meta\s+name="description"\s+content="([^
 // FAQ question/answer pairs, read back from the rendered page so llms-full.txt
 // repeats exactly what visitors see.
 const faqSection = appHtml.match(/<section id="faq".*?<\/section>/s)?.[0] ?? ''
-const faqs = [...faqSection.matchAll(/<h3[^>]*>(.*?)<\/h3>\s*<p[^>]*>(.*?)<\/p>/gs)].map(
+const faqs = [...faqSection.matchAll(/<h3[^>]*>(.*?)<\/h3>.*?<p[^>]*>(.*?)<\/p>/gs)].map(
   ([, q, a]) => ({ q: decode(q), a: decode(a) }),
 )
 
@@ -88,13 +93,22 @@ const org = {
     postalCode: '302020',
     addressCountry: 'IN',
   },
+  // Profiles linked from the company's own website
+  sameAs: [
+    'https://www.avyukta.in/',
+    'https://www.linkedin.com/company/avyukta-intellicall1/',
+    'https://www.facebook.com/dialerindia',
+    'https://www.instagram.com/dialer_call_center/',
+    'https://twitter.com/avyukta_ecall',
+    'https://www.youtube.com/channel/UCAsFNU9xLxzQYixHDnronAw/videos',
+  ],
   contactPoint: [
     {
       '@type': 'ContactPoint',
       contactType: 'sales',
       telephone: '+91-8560000600',
       email: 'leads@avyukta.in',
-      availableLanguage: ['en', 'hi'],
+      availableLanguage: 'en',
     },
   ],
 }
@@ -106,7 +120,7 @@ const graph = [
     '@id': `${homeUrl}#website`,
     url: siteUrl ? homeUrl : undefined,
     name: 'Avyukta 911 Command Center',
-    inLanguage: 'en',
+    inLanguage: 'en-IN',
     publisher: { '@id': `${homeUrl}#organization` },
   },
   {
@@ -115,7 +129,7 @@ const graph = [
     url: siteUrl ? homeUrl : undefined,
     name: title,
     description,
-    inLanguage: 'en',
+    inLanguage: 'en-IN',
     isPartOf: { '@id': `${homeUrl}#website` },
     about: { '@id': `${homeUrl}#service` },
     primaryImageOfPage: siteUrl ? abs('/og-image.png') : undefined,
@@ -125,11 +139,18 @@ const graph = [
     '@id': `${homeUrl}#service`,
     name: 'Avyukta 911 Command Center',
     description:
-      'Public safety platform combining computer-aided dispatch (CAD) for 911 operators, citizen SOS and response-partner apps for Android and iOS, AI video analytics on IP/RTSP CCTV cameras, ANPR e-challan workflows and indoor AI HRMS monitoring.',
+      'Emergency management platform that helps operators receive 911 calls and SOS reports, review incidents, coordinate response teams and track progress. Also includes camera monitoring, traffic e-challan and workplace HRMS solutions.',
     provider: { '@id': `${homeUrl}#organization` },
+    audience: {
+      '@type': 'Audience',
+      audienceType:
+        'City and municipal 911 centers, disaster management, police, fire, hospital, rescue and security teams',
+    },
+    areaServed: { '@type': 'Country', name: 'India' },
     serviceType: [
       'Emergency dispatch software',
       'Computer-aided dispatch (CAD)',
+      'Emergency incident management system',
       'Smart city AI video analytics',
       'ANPR e-challan management',
       'Citizen SOS mobile app',
@@ -184,17 +205,15 @@ if (siteUrl) {
 }
 
 const sections = [
-  ['Platform overview', '#overview', 'How intake, CAD dispatch and field response fit together'],
-  ['AI Vision & E-Challan suite', '#ai-vision', 'Outdoor CCTV AI, the six-stage ANPR e-challan workflow, and indoor AI HRMS'],
-  ['Core features', '#features', 'Live CAD map, AI call triage, voice ticketing, disaster broadcast, analytics and exports'],
-  ['How it works', '#how-it-works', 'Six steps from a citizen SOS to an audited resolution'],
-  ['Software showcase', '#showcase', 'Screens from the citizen app, partner terminal, operator CAD and Super Admin console'],
-  ['Video demos', '#demos', 'Recorded walkthroughs of the SOS app and the AI CCTV command wall'],
-  ['Ecosystem', '#ecosystem', 'Citizen app, operator CAD, response partner terminal and Super Admin roles'],
-  ['Use cases', '#use-cases', 'Municipal 911 centers, disaster warning, multi-agency response, low-connectivity intake'],
-  ['Security & audit', '#security', 'Role-based access, audit trails, encryption and app permissions'],
+  ['Overview', '#overview', 'What the platform does, who uses it and the problem it solves'],
+  ['How it works', '#how-it-works', 'Six steps from an emergency report to a recorded resolution'],
+  ['Features', '#features', 'Emergency management, dispatch, incident monitoring, dashboard, cameras and traffic'],
+  ['Product tour', '#showcase', 'Screenshots of the apps and consoles'],
+  ['Video demos', '#demos', 'Recorded walkthroughs'],
+  ['Security', '#security', 'Role-based access, activity records, encryption and app permissions'],
+  ['Additional solutions', '#ai-vision', 'AI camera monitoring, smart traffic and e-challan, workplace and factory HRMS'],
   ['FAQ', '#faq', 'Short answers about the platform'],
-  ['Request a demo', '#demo', 'Contact form and WhatsApp/phone options'],
+  ['Request a demo', '#demo', 'Opens the contact form; the request is sent through WhatsApp to +91 85600 00600'],
 ]
 
 const intro = `# Avyukta 911 Command Center
@@ -233,41 +252,35 @@ write(
   `${intro}
 Home page: ${homeUrl}
 
-## Core features
-
-${list(c.CORE_FEATURES, 'title', 'description')}
-
-## Outdoor AI vision scenarios
-
-${list(c.OUTDOOR_VISION_SCENARIOS, 'title', 'description')}
-
-## ANPR e-challan workflow
-
-${c.ECHALLAN_STAGES.map((s) => `${Number(s.step)}. **${s.title}**: ${s.points.join('; ')}`).join('\n')}
-
-## Indoor AI HRMS
-
-${list(c.INDOOR_HRMS_ITEMS, 'title', 'description')}
-
-## Hardware and streaming pipeline
-
-${c.HARDWARE_PIPELINE.map((s) => `${Number(s.stage)}. **${s.title}**: ${s.spec}`).join('\n')}
-
 ## How an emergency is handled
 
-${c.WORKFLOW_STEPS.map((s) => `${Number(s.step)}. **${s.title}**: ${s.summary}`).join('\n')}
+${c.WORKFLOW_STEPS.map((s) => `${Number(s.step)}. **${s.title}**: ${s.summary} ${s.detail}`).join('\n')}
 
-## Platform roles
+## Features
 
-${list(c.ECOSYSTEM_NODES, 'role', 'description')}
-
-## Use cases
-
-${list(c.USE_CASES, 'title', 'description')}
+${c.FEATURE_GROUPS.map((f) => `### ${f.title}\n\n${f.description}\n\n${f.points.map((p) => `- ${p}`).join('\n')}\n\nWhy it helps: ${f.benefit}`).join('\n\n')}
 
 ## Security and audit
 
 ${list(c.SECURITY_CONTROLS, 'title', 'description')}
+
+## Additional solution: AI camera monitoring
+
+${list(c.PUBLIC_SAFETY_SCENARIOS, 'title', 'description')}
+
+How cameras connect:
+
+${c.HARDWARE_PIPELINE.map((s) => `${s.stage}. **${s.title}**: ${s.description} (${s.spec})`).join('\n')}
+
+## Additional solution: Smart traffic and e-challan
+
+${list(c.TRAFFIC_SCENARIOS, 'title', 'description')}
+
+${c.ECHALLAN_STAGES.map((s) => `${Number(s.step)}. **${s.title}**: ${s.points.join('; ')}`).join('\n')}
+
+## Additional solution: Workplace and factory HRMS
+
+${list(c.INDOOR_HRMS_ITEMS, 'title', 'description')}
 
 ## Frequently asked questions
 

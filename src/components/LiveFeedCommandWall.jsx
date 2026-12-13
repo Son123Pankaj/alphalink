@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { CheckCircle2 } from 'lucide-react'
 import { LIVEFEED_MODES } from '../data/siteContent'
+import HeroPanel from './HeroPanel'
 import realRoadBg from '../assets/generated/real-road-bg.jpg'
 import realCarWhite from '../assets/generated/real-car-white.png'
 import realCarBlue from '../assets/generated/real-car-blue.png'
@@ -9,47 +9,22 @@ import indoorHrmsMonitoring from '../assets/indoor-hrms-monitoring.jpg'
 
 export default function LiveFeedCommandWall() {
   const [liveModeId, setLiveModeId] = useState(LIVEFEED_MODES[0].id)
-  const activeMode = LIVEFEED_MODES.find((m) => m.id === liveModeId) || LIVEFEED_MODES[0]
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[var(--accent-border)] bg-[#0b0d14] p-4 text-[#f5efe4] shadow-(--shadow) sm:p-5">
-      {/* Header row */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-red-500 ai-pulse-box" />
-          <span className="text-xs font-bold tracking-wider text-[#e9cc93] uppercase">
-            Avyukta LiveFeed™ Command Wall
+    <HeroPanel
+      title="Camera Monitoring Wall"
+      status="AI Advice + Human Check"
+      groupLabel="Choose a camera view"
+      modes={LIVEFEED_MODES}
+      activeId={liveModeId}
+      onChange={setLiveModeId}
+    >
+      <div className="relative mt-3 aspect-[16/9] w-full overflow-hidden rounded-lg border border-[var(--line)] bg-[#171716]">
+        {liveModeId !== 'indoor-hrms' && (
+          <span className="pointer-events-none absolute right-1.5 bottom-1.5 z-20 rounded-md border border-orange-400/40 bg-neutral-950/85 px-1.5 py-0.5 text-[10px] sm:top-2.5 sm:right-auto sm:bottom-auto sm:left-2.5 sm:px-2 sm:text-xs font-semibold text-orange-300">
+            Simulated example
           </span>
-        </div>
-        <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
-          {activeMode.status}
-        </span>
-      </div>
-
-      {/* 3 Mode Switcher Pills */}
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        {LIVEFEED_MODES.map((mode) => (
-          <button
-            key={mode.id}
-            type="button"
-            onClick={() => setLiveModeId(mode.id)}
-            className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
-              liveModeId === mode.id
-                ? 'bg-[#e9cc93] text-[#171611]'
-                : 'border border-white/15 bg-white/5 text-[#a9a397] hover:text-white'
-            }`}
-          >
-            {mode.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Live Animated Telemetry Viewport */}
-      <div className="relative mt-3 aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#070b14]">
-        {/* Top telemetry badge */}
-        <div className="pointer-events-none absolute top-2.5 left-3 z-20 rounded-md border border-sky-400/40 bg-slate-950/85 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider text-sky-300 backdrop-blur-xs">
-          AVYUKTA EDGE AI • 30 FPS • LIVE TELEMETRY
-        </div>
+        )}
 
         {liveModeId === 'outdoor-anpr' && (
           <div className="relative h-full w-full overflow-hidden">
@@ -87,15 +62,15 @@ export default function LiveFeedCommandWall() {
                 alt="Roadside yellow ANPR speed camera"
                 className="h-14 w-auto drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)] sm:h-16"
               />
-              <span className="mt-1.5 rounded border border-red-500/70 bg-slate-950/90 px-1.5 py-0.5 font-mono text-[9px] font-extrabold text-red-300 shadow-sm">
-                ANPR CAM
+              <span className="mt-1.5 rounded border border-red-500/70 bg-slate-950/90 px-1.5 py-0.5 text-[10px] font-bold text-red-300 shadow-sm">
+                ROAD CAMERA
               </span>
             </div>
 
             {/* Upper Lane: Real White Sedan Driving Left under AI Detection Box */}
             <div className="ai-drive-left pointer-events-none absolute top-[25%] z-10 w-[26%] min-w-[105px]">
-              <div className="mb-1 inline-block whitespace-nowrap rounded bg-red-600 px-1.5 py-0.5 font-mono text-[8px] font-extrabold text-white shadow-md sm:text-[9px]">
-                ANPR: RJ14 CO 9876 • NO SEATBELT
+              <div className="mb-1 inline-block whitespace-nowrap rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white sm:text-xs">
+                PLATE READ • NO SEAT BELT
               </div>
               <div className="rounded-md border-2 border-dashed border-red-500 bg-red-500/10 p-1 shadow-[0_0_12px_rgba(239,68,68,0.35)]">
                 <img
@@ -108,7 +83,7 @@ export default function LiveFeedCommandWall() {
 
             {/* Lower Lane: Real Blue Sedan Driving Right under AI Detection Box */}
             <div className="ai-drive-right pointer-events-none absolute top-[57%] z-10 w-[26%] min-w-[105px]">
-              <div className="mb-1 inline-block whitespace-nowrap rounded bg-emerald-600 px-1.5 py-0.5 font-mono text-[8px] font-extrabold text-white shadow-md sm:text-[9px]">
+              <div className="mb-1 inline-block whitespace-nowrap rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white sm:text-xs">
                 SPEED: 44 KM/H • OK
               </div>
               <div className="rounded-md border-2 border-dashed border-emerald-400 bg-emerald-500/10 p-1 shadow-[0_0_12px_rgba(16,185,129,0.3)]">
@@ -129,7 +104,7 @@ export default function LiveFeedCommandWall() {
             role="img"
             aria-label="Live 911 SOS and crowd radar command feed"
           >
-            <rect width="420" height="236" fill="#070b14" />
+            <rect width="420" height="236" fill="#171716" />
             <circle cx="155" cy="128" r="34" fill="none" stroke="rgba(56,189,248,0.22)" />
             <circle cx="155" cy="128" r="64" fill="none" stroke="rgba(56,189,248,0.16)" />
             <circle cx="155" cy="128" r="94" fill="none" stroke="rgba(56,189,248,0.1)" />
@@ -138,26 +113,26 @@ export default function LiveFeedCommandWall() {
               <line x1="155" y1="128" x2="155" y2="34" stroke="#38bdf8" strokeWidth="1.5" />
             </g>
 
-            <line x1="155" y1="128" x2="265" y2="165" stroke="#e9cc93" strokeDasharray="5 4" strokeWidth="2" className="ai-dash-flow" />
+            <line x1="155" y1="128" x2="265" y2="165" stroke="#f47721" strokeDasharray="5 4" strokeWidth="2" className="ai-dash-flow" />
 
             <circle cx="155" cy="128" r="14" fill="rgba(239,68,68,0.25)" className="ai-pulse-box" />
             <circle cx="155" cy="128" r="6" fill="#ef4444" />
             <rect x="64" y="88" width="112" height="16" rx="4" fill="#dc2626" />
-            <text x="120" y="99" textAnchor="middle" fill="#fff" fontSize="7.4" fontWeight="800" fontFamily="monospace">
-              911 SOS #INC-2026-084
+            <text x="120" y="99" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="800">
+              SOS RECEIVED
             </text>
 
             <g className="ai-unit-move">
               <rect x="238" y="152" width="118" height="22" rx="5" fill="#0f172a" stroke="#10b981" strokeWidth="1.5" />
               <circle cx="250" cy="163" r="4" fill="#10b981" />
-              <text x="260" y="166" fill="#a7f3d0" fontSize="7.2" fontWeight="800" fontFamily="monospace">
-                UNIT #04 • 1.4 KM
+              <text x="260" y="166" fill="#a7f3d0" fontSize="9" fontWeight="800">
+                RESPONSE UNIT
               </text>
             </g>
 
             <rect x="286" y="44" width="114" height="74" rx="8" fill="rgba(245,158,11,0.1)" stroke="#f59e0b" strokeDasharray="4 3" />
-            <text x="343" y="60" textAnchor="middle" fill="#fde047" fontSize="7" fontWeight="800" fontFamily="monospace">
-              CROWD: 1,428 • 3.8/m²
+            <text x="343" y="60" textAnchor="middle" fill="#fde047" fontSize="9" fontWeight="800">
+              CROWDED AREA
             </text>
             {[
               [312, 82], [332, 78], [352, 85], [372, 79],
@@ -177,39 +152,20 @@ export default function LiveFeedCommandWall() {
         )}
 
         {liveModeId === 'indoor-hrms' && (
-          <div className="relative h-full w-full overflow-hidden bg-[#060a14]">
+          <div className="relative h-full w-full overflow-hidden bg-[#171716]">
             <img
               src={indoorHrmsMonitoring}
               alt="Avyukta CRM AI Powered Indoor Monitoring showing live staff seat dwell, call status, and occupancy"
               className="h-full w-full object-cover object-center"
             />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent px-3 py-2 font-mono text-[9px] text-slate-200">
-              <span className="font-bold text-[#e9cc93]">
-                STAFF ACTIVE: 11/11 • AVG DWELL: 1h 28m
-              </span>
-              <span className="rounded bg-emerald-500/20 px-2 py-0.5 font-bold text-emerald-300 ring-1 ring-emerald-400/40">
-                4-STAGE QC: PCB → SUB-ASSY → BURN-IN → 100% QC
-              </span>
-            </div>
           </div>
         )}
 
         <div
           aria-hidden="true"
-          className="ai-scanline pointer-events-none absolute inset-x-0 top-0 z-20 h-0.5 bg-gradient-to-r from-transparent via-sky-400 to-transparent opacity-70"
+          className="ai-scanline pointer-events-none absolute inset-x-0 top-0 z-20 h-0.5 bg-gradient-to-r from-transparent via-orange-400 to-transparent opacity-70"
         />
       </div>
-
-      {/* Bottom pipeline & verification footer */}
-      <div className="mt-3 space-y-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-[11px]">
-        <p className="font-mono font-semibold text-[#e9cc93]">
-          ACTIVE PIPELINE: {activeMode.pipeline}
-        </p>
-        <p className="inline-flex items-center gap-1.5 font-semibold text-emerald-300">
-          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-          <span>ADVISORY AI + HUMAN VERIFICATION ENABLED</span>
-        </p>
-      </div>
-    </div>
+    </HeroPanel>
   )
 }

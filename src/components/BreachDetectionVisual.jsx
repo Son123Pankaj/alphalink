@@ -15,7 +15,7 @@ import realCarBlue from '../assets/generated/real-car-blue.png'
  */
 export default function BreachDetectionVisual({ scenarioId }) {
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--line)] bg-[#0b1322]">
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[var(--line)] bg-[#0b1322]">
       {scenarioId === 'seatbelt-mobile' && (
         <div className="relative h-full w-full">
           <img
@@ -27,12 +27,12 @@ export default function BreachDetectionVisual({ scenarioId }) {
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/35 via-transparent to-slate-950/25" />
 
-          <span className="pointer-events-none absolute top-2 left-2 rounded bg-sky-600/95 px-2 py-0.5 font-mono text-[8px] font-bold text-white shadow-xs">
-            CAM_01 • CABIN OCR LIVE
+          <span className="pointer-events-none absolute top-2 left-2 rounded bg-sky-600/95 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
+            ROAD CAMERA
           </span>
 
-          <span className="ai-pulse-box pointer-events-none absolute top-[14%] left-[25%] rounded bg-red-600 px-1.5 py-0.5 font-mono text-[8px] font-extrabold text-white shadow-md">
-            NO SEATBELT + MOBILE [98.4%]
+          <span className="ai-pulse-box pointer-events-none absolute top-[14%] left-[25%] rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-md">
+            NO SEAT BELT + PHONE USE
           </span>
           <div
             aria-hidden="true"
@@ -59,8 +59,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/35 via-transparent to-slate-950/30" />
 
-          <span className="pointer-events-none absolute top-2 left-2 z-20 rounded bg-slate-950/85 px-2 py-0.5 font-mono text-[8px] font-bold text-slate-100 ring-1 ring-white/20">
-            SIGNAL_JN_04 • RLVD + RADAR
+          <span className="pointer-events-none absolute top-2 left-2 z-20 rounded bg-slate-950/85 px-2 py-0.5 text-[10px] font-bold text-slate-100 ring-1 ring-white/20">
+            SIGNAL CAMERA
           </span>
 
           {/* Pulsing red signal lock at top-right */}
@@ -77,8 +77,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
 
           {/* Real top-down sedan crossing the red stop line */}
           <div className="ai-car-cross pointer-events-none absolute top-[35%] left-[37%] z-10 flex w-[27%] flex-col items-center">
-            <span className="mb-1 whitespace-nowrap rounded bg-red-600 px-1.5 py-0.5 font-mono text-[7.5px] font-extrabold text-white shadow-md">
-              RED LIGHT + 86 KM/H [LIMIT 50]
+            <span className="mb-1 whitespace-nowrap rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-md">
+              RED LIGHT + OVER SPEED
             </span>
             <div className="flex h-16 w-12 items-center justify-center rounded border-2 border-dashed border-red-500 bg-red-500/15 shadow-[0_0_12px_rgba(239,68,68,0.5)]">
               <img
@@ -104,12 +104,12 @@ export default function BreachDetectionVisual({ scenarioId }) {
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/35 via-transparent to-slate-950/25" />
 
-          <span className="pointer-events-none absolute top-2 left-2 rounded bg-slate-950/85 px-2 py-0.5 font-mono text-[8px] font-bold text-amber-300 ring-1 ring-amber-400/40">
-            CAM_07 • EARLY FIRE VISION
+          <span className="pointer-events-none absolute top-2 left-2 rounded bg-slate-950/85 px-2 py-0.5 text-[10px] font-bold text-amber-300 ring-1 ring-amber-400/40">
+            SITE CAMERA
           </span>
 
-          <span className="ai-pulse-box pointer-events-none absolute top-[12%] left-[44%] rounded bg-orange-600 px-1.5 py-0.5 font-mono text-[8px] font-extrabold text-white shadow-md">
-            FIRE &amp; SMOKE DETECTED [98.4%]
+          <span className="ai-pulse-box pointer-events-none absolute top-[12%] left-[44%] rounded bg-orange-600 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-md">
+            FIRE / SMOKE ALERT
           </span>
 
           {/* AI bounding frame locked over the burning bay & smoke plume */}
@@ -131,12 +131,12 @@ export default function BreachDetectionVisual({ scenarioId }) {
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/35 via-transparent to-slate-950/25" />
 
-          <span className="pointer-events-none absolute top-2 left-2 rounded bg-slate-950/85 px-2 py-0.5 font-mono text-[8px] font-bold text-red-300 ring-1 ring-red-500/40">
-            TRANSIT_GATE_02 • ARMED ALERT
+          <span className="pointer-events-none absolute top-2 left-2 rounded bg-slate-950/85 px-2 py-0.5 text-[10px] font-bold text-red-300 ring-1 ring-red-500/40">
+            SECURITY CAMERA
           </span>
 
-          <span className="ai-pulse-box pointer-events-none absolute top-[19%] left-[31%] rounded bg-red-600 px-1.5 py-0.5 font-mono text-[8px] font-extrabold text-white shadow-md">
-            WEAPON DETECTED • P1 ESCALATE
+          <span className="ai-pulse-box pointer-events-none absolute top-[19%] left-[31%] rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-md">
+            POSSIBLE WEAPON
           </span>
 
           {/* Person tracking box + tight weapon sub-ROI */}
@@ -202,16 +202,16 @@ export default function BreachDetectionVisual({ scenarioId }) {
             />
           </svg>
 
-          <span className="pointer-events-none absolute top-2 left-2 rounded bg-slate-950/85 px-2 py-0.5 font-mono text-[8px] font-bold text-sky-300 ring-1 ring-sky-400/35">
-            PLAZA_CAM_05 • CROWD AI
+          <span className="pointer-events-none absolute top-2 left-2 rounded bg-slate-950/85 px-2 py-0.5 text-[10px] font-bold text-sky-300 ring-1 ring-sky-400/35">
+            PLAZA CAMERA
           </span>
 
-          <div className="pointer-events-none absolute top-2 right-2 rounded border border-amber-400/70 bg-slate-950/90 px-2 py-1 text-right font-mono leading-tight shadow-md">
-            <p className="text-[7.5px] font-extrabold text-amber-300">
-              HEADCOUNT: 1,428 • 3.8/m²
+          <div className="pointer-events-none absolute top-2 right-2 rounded border border-amber-400/70 bg-slate-950/90 px-2 py-1 text-right leading-tight shadow-md">
+            <p className="text-[10px] font-bold text-amber-300">
+              CROWD COUNT
             </p>
-            <p className="text-[7px] font-semibold text-emerald-300">
-              DIVERSION ROUTE B ACTIVE
+            <p className="text-[10px] font-semibold text-emerald-300">
+              DIVERSION SUGGESTED
             </p>
           </div>
         </div>
@@ -228,12 +228,12 @@ export default function BreachDetectionVisual({ scenarioId }) {
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/35 via-transparent to-slate-950/25" />
 
-          <span className="pointer-events-none absolute top-2 left-2 rounded bg-emerald-700/95 px-2 py-0.5 font-mono text-[8px] font-extrabold text-white shadow-xs">
-            LITTERING DETECTED • SWACHH AI
+          <span className="pointer-events-none absolute top-2 left-2 rounded bg-emerald-700/95 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
+            LITTERING ALERT
           </span>
 
-          <span className="pointer-events-none absolute top-2 right-2 rounded bg-slate-950/85 px-2 py-0.5 font-mono text-[7.5px] font-bold text-slate-200 ring-1 ring-white/20">
-            WARD_ZONE_09
+          <span className="pointer-events-none absolute top-2 right-2 rounded bg-slate-950/85 px-2 py-0.5 text-[10px] font-bold text-slate-200 ring-1 ring-white/20">
+            STREET CAMERA
           </span>
 
           {/* Pedestrian tracking box */}
@@ -277,12 +277,12 @@ export default function BreachDetectionVisual({ scenarioId }) {
             />
           </svg>
 
-          <span className="pointer-events-none absolute top-2 left-2 rounded bg-slate-950/85 px-2 py-0.5 font-mono text-[7.5px] font-bold text-amber-300 ring-1 ring-amber-400/35">
-            CORRIDOR_03
+          <span className="pointer-events-none absolute top-2 left-2 rounded bg-slate-950/85 px-2 py-0.5 text-[10px] font-bold text-amber-300 ring-1 ring-amber-400/35">
+            HIGHWAY CAMERA
           </span>
 
-          <span className="ai-pulse-box pointer-events-none absolute top-2 right-2 rounded bg-amber-700 px-2 py-0.5 font-mono text-[7.5px] font-extrabold text-white shadow-md">
-            ERRATIC / DUI PATTERN • NAKABANDI
+          <span className="ai-pulse-box pointer-events-none absolute top-2 right-2 rounded bg-amber-700 px-2 py-0.5 text-[10px] font-bold text-white shadow-md">
+            UNSAFE DRIVING
           </span>
 
           {/* Weaving real sedan over vertical night asphalt lanes */}
@@ -310,8 +310,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
                 alt="Highway ANPR toll plaza camera capturing dark gray SUV"
                 className="h-full w-full object-cover object-[40%_62%]"
               />
-              <span className="pointer-events-none absolute top-2 left-2 rounded bg-sky-600/95 px-1.5 py-0.5 font-mono text-[7.5px] font-bold text-white">
-                CAM_A1 • TOLL ANPR
+              <span className="pointer-events-none absolute top-2 left-2 rounded bg-sky-600/95 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                TOLL CAMERA
               </span>
               <div
                 aria-hidden="true"
@@ -331,8 +331,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
                 alt="Downstream intercept camera matching suspect vehicle and driver"
                 className="h-full w-full object-cover object-[48%_45%]"
               />
-              <span className="pointer-events-none absolute top-2 right-2 rounded bg-red-600/95 px-1.5 py-0.5 font-mono text-[7.5px] font-bold text-white">
-                CAM_B4 • INTERCEPT
+              <span className="pointer-events-none absolute top-2 right-2 rounded bg-red-600/95 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                ROAD CAMERA
               </span>
               <div
                 aria-hidden="true"
@@ -359,8 +359,8 @@ export default function BreachDetectionVisual({ scenarioId }) {
             />
           </svg>
 
-          <span className="ai-pulse-box pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-red-600 px-2.5 py-0.5 font-mono text-[8px] font-extrabold text-white shadow-md">
-            SUSPECT RE-ID [94.2%] + STOLEN PLATE HIT
+          <span className="ai-pulse-box pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-red-600 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-md">
+            STOLEN VEHICLE MATCH
           </span>
         </div>
       )}

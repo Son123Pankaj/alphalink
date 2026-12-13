@@ -1,8 +1,6 @@
-import cadLiveMap from '../assets/screenshots/cad-live-map.png'
-import realSeatbeltMobile from '../assets/generated/real-seatbelt-mobile.jpg'
-import realWatchlistToll from '../assets/generated/real-watchlist-toll.jpg'
-import realRedLightIntersection from '../assets/generated/real-red-light-intersection.jpg'
-import cadVoiceTicket from '../assets/screenshots/cad-voice-ticket.png'
+import cadLiveMap from '../assets/screenshots/cad-live-map.webp'
+import cadLiveMapSmall from '../assets/screenshots/cad-live-map-960.webp'
+import cadVoiceTicket from '../assets/screenshots/cad-voice-ticket.webp'
 import cadDisasterBroadcast from '../assets/screenshots/cad-disaster-broadcast.png'
 import adminIncidentAudit from '../assets/screenshots/admin-incident-audit.png'
 import adminReportAnalytics from '../assets/screenshots/admin-report-analytics.png'
@@ -11,7 +9,7 @@ import adminSecurityAudit from '../assets/screenshots/admin-security-audit.png'
 import adminShiftRoster from '../assets/screenshots/admin-shift-roster.png'
 import appSosHome from '../assets/screenshots/app-sos-home.jpeg'
 import appEmergencyReport from '../assets/screenshots/app-emergency-report.jpeg'
-import appIncomingCall from '../assets/screenshots/app-incoming-call.png'
+import appIncomingCall from '../assets/screenshots/app-incoming-call.webp'
 import appRequestHistory from '../assets/screenshots/app-request-history.jpeg'
 import appPartnerTerminal from '../assets/screenshots/app-partner-terminal.jpeg'
 import appRoleSelect from '../assets/screenshots/app-role-select.jpg'
@@ -20,222 +18,337 @@ import appDepartmentLogin from '../assets/screenshots/app-department-login.jpg'
 import appBeforeStartPermissions from '../assets/screenshots/app-before-you-start-permissions.jpg'
 import appBeforeStartConsent from '../assets/screenshots/app-before-you-start-consent.jpg'
 import appOtpVerify from '../assets/screenshots/app-otp-verify.jpg'
+import realSeatbeltMobile from '../assets/generated/real-seatbelt-mobile.jpg'
+import realWatchlistToll from '../assets/generated/real-watchlist-toll.jpg'
+import realRedLightIntersection from '../assets/generated/real-red-light-intersection.jpg'
+import realFireWarehouse from '../assets/generated/real-fire-warehouse.jpg'
+import realFactoryStageAudit from '../assets/generated/real-factory-stage-audit.jpg'
+import citizenSosVideo from '../assets/videos/citizen-sos-app.mp4'
+import cameraWallVideo from '../assets/videos/command-center-camera-wall.mp4'
+import indoorHrmsMonitoring from '../assets/indoor-hrms-monitoring.jpg'
 
 export const NAV_LINKS = [
   { label: 'Overview', href: '#overview' },
-  { label: 'AI Vision', href: '#ai-vision' },
-  { label: 'Features', href: '#features' },
   { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Showcase', href: '#showcase' },
-  { label: 'Demos', href: '#demos' },
+  { label: 'Features', href: '#features' },
+  { label: 'Product Tour', href: '#showcase' },
   { label: 'Security', href: '#security' },
+  { label: 'More Solutions', href: '#ai-vision' },
 ]
 
 export const HERO_ASSETS = {
   cad: {
     src: cadLiveMap,
-    alt: '911 Command Center live CAD dashboard with active incident counters and real-time GPS dispatch map',
-    caption: 'Operator Live CAD & GPS Dispatch Map',
+    srcSet: `${cadLiveMapSmall} 960w, ${cadLiveMap} 1917w`,
+    alt: 'Command center screen showing active emergency counts and a live map of incidents and response stations',
+    title: 'Command Center Live Map',
+    caption: 'Operators see active emergencies, response stations and units on one live map.',
   },
   mobile: {
     src: appSosHome,
-    alt: 'Citizen mobile app emergency screen showing one-tap 911 SOS call button and categorized incident reporting',
-    caption: 'Citizen Emergency SOS Mobile App',
+    alt: 'Citizen mobile app with a 911 emergency call button and options to report fire, accident, flood or other emergencies',
+    title: 'Citizen Emergency App',
+    caption: 'Citizens call 911 or report an emergency from their phone.',
   },
 }
+
+export const OVERVIEW_POINTS = [
+  {
+    icon: 'HelpCircle',
+    title: 'The problem',
+    text: 'Callers cannot always explain where they are, each department works with its own tools, and phone calls can go unrecorded. Valuable time is lost.',
+  },
+  {
+    icon: 'Monitor',
+    title: 'What the platform does',
+    text: 'It brings emergency calls, app reports, locations and response teams into one system, so operators can review an incident and coordinate help from one place.',
+  },
+  {
+    icon: 'Users',
+    title: 'Who uses it',
+    text: 'City and municipal 911 centers, police, fire, hospital, rescue and security teams, and the managers who supervise them.',
+  },
+]
 
 export const OVERVIEW_ASSET = {
   src: adminIncidentAudit,
-  alt: 'Incident lifecycle and resolution audit console showing ticket IDs, dispatched units, AI triage summaries, and status',
-  caption: 'Unified Incident Lifecycle, AI Triage & Multi-Agency Resolution Tracking',
+  alt: 'Incident list showing each emergency with its time, category, assigned teams, status and resolution notes',
+  title: 'Incident Records',
+  caption: 'Every emergency has one record: when it was reported, who responded and how it was resolved.',
 }
-
-export const CORE_FEATURES = [
-  {
-    id: 'live-cad-map',
-    icon: 'MapPin',
-    title: 'Live CAD & GPS Dispatch Map',
-    description:
-      'Monitor active emergencies, response stations, and fleet units on a real-time Leaflet/OpenStreetMap dispatch map with auto-refresh and category filters.',
-    image: cadLiveMap,
-    imageAlt: 'Live incident and GPS dispatch map console',
-    aspectType: 'landscape',
-  },
-  {
-    id: 'ai-triage',
-    icon: 'Sparkles',
-    title: 'AI-Assisted Call Triage & Linking',
-    description:
-      'Review automated voice call summaries alongside incident transcripts, merge duplicate or follow-up tickets, and track status from intake to resolution.',
-    image: adminIncidentAudit,
-    imageAlt: 'Incident audit table showing AI triage summaries and dispatched units',
-    aspectType: 'landscape',
-  },
-  {
-    id: 'voice-ticketing',
-    icon: 'PhoneIncoming',
-    title: 'Offline Voice Call Ticketing',
-    description:
-      'Log manual 911 voice call tickets for citizens calling without internet access, using landmark search and a draggable map pin for exact coordinates.',
-    image: cadVoiceTicket,
-    imageAlt: 'Log 911 Voice Call Ticket modal with interactive map pin',
-    aspectType: 'modal',
-  },
-  {
-    id: 'disaster-broadcast',
-    icon: 'Radio',
-    title: 'Geo-Targeted Disaster Broadcast',
-    description:
-      'Send critical early warnings by hazard type, severity, and evacuation center to specific Barangays or nationwide via push notifications (FCM) and SMS.',
-    image: cadDisasterBroadcast,
-    imageAlt: 'Broadcast Disaster Warning modal with hazard severity and geo-targeting',
-    aspectType: 'modal',
-  },
-  {
-    id: 'webrtc-gsm',
-    icon: 'PhoneCall',
-    title: 'WebRTC VoIP & GSM Fallback',
-    description:
-      'Connect citizens to dispatchers over encrypted WebRTC audio, switch to cellular GSM on weak connections, and support direct dispatcher callbacks.',
-    image: appIncomingCall,
-    imageAlt: 'Incoming 911 dispatcher callback screen on citizen mobile app',
-    aspectType: 'mobile',
-  },
-  {
-    id: 'incident-reporting',
-    icon: 'Camera',
-    title: 'GPS & Media Incident Reporting',
-    description:
-      'Capture Fire, Accident, Flood, or urgent crisis alerts with automatic GPS coordinates, optional photo/video uploads, and caller situation notes.',
-    image: appEmergencyReport,
-    imageAlt: 'Emergency report sheet with GPS lock and photo or video attachment controls',
-    aspectType: 'mobile',
-  },
-  {
-    id: 'category-analytics',
-    icon: 'PieChart',
-    title: '18-Category Incident Analytics',
-    description:
-      'Break down emergency volume across Fire, Medical, Police, Rescue, Disaster, and Safety categories to understand demand and resource allocation.',
-    image: adminCategoryBreakdown,
-    imageAlt: 'Emergency category breakdown donut chart and incident volume table',
-    aspectType: 'landscape',
-  },
-  {
-    id: 'cad-exports',
-    icon: 'FileSpreadsheet',
-    title: 'Operational KPIs & Report Exports',
-    description:
-      'Filter operational performance by custom timeframes and export structured official CAD incident logs to CSV/Excel or print-ready PDF reports.',
-    image: adminReportAnalytics,
-    imageAlt: 'Operational performance KPI cards and CSV or PDF export controls',
-    aspectType: 'landscape',
-  },
-]
 
 export const WORKFLOW_STEPS = [
   {
     step: '01',
-    title: 'Emergency SOS or Report',
-    summary:
-      'A citizen taps the one-tap 911 call button or selects an incident category (Fire, Accident, Flood, or Other) in the mobile app.',
+    icon: 'Smartphone',
+    title: 'Emergency Report / SOS',
+    summary: 'A citizen calls 911 or reports an emergency in the mobile app.',
+    detail:
+      'The citizen taps the 911 button or chooses a category such as fire, accident or flood. The app shares their location, and they can add a photo, video or short note.',
     image: appSosHome,
-    imageAlt: 'Citizen app one-tap 911 SOS and category selection screen',
+    imageAlt: 'Citizen app with the 911 call button and emergency categories',
     frame: 'mobile',
   },
   {
     step: '02',
-    title: 'GPS & Media Capture',
-    summary:
-      'Device GPS coordinates lock automatically alongside optional scene photos, video clips, and quick caller notes before dispatch.',
-    image: appEmergencyReport,
-    imageAlt: 'Emergency report form capturing GPS coordinates and optional media',
-    frame: 'mobile',
-  },
-  {
-    step: '03',
-    title: 'Multi-Channel Call Intake',
-    summary:
-      'Voice connects via encrypted WebRTC VoIP with cellular GSM fallback—or operators log an offline voice call ticket with map pinpointing.',
+    icon: 'BellRing',
+    title: 'Command Center Receives Alert',
+    summary: 'The report reaches the command center with its location.',
+    detail:
+      'App calls and reports reach the operator desk. If someone calls without internet, the operator records the phone call as a ticket and marks the location on the map.',
     image: cadVoiceTicket,
-    imageAlt: 'Operator manual voice call ticket creation with map coordinates',
+    imageAlt: 'Form used by operators to record a 911 phone call and mark its location on a map',
     frame: 'modal',
   },
   {
-    step: '04',
-    title: 'Command Center Monitoring',
-    summary:
-      'Desk operators monitor the live GPS map, review AI call triage summaries, link duplicate reports, and verify incident severity.',
+    step: '03',
+    icon: 'ClipboardCheck',
+    title: 'Operator Reviews Incident',
+    summary: 'An operator checks the details and confirms what is needed.',
+    detail:
+      'The operator reviews the location, category, media and an AI-written call summary. Repeat reports about the same emergency can be linked into one incident.',
     image: cadLiveMap,
-    imageAlt: 'Live CAD GPS map and active emergency counters',
+    imageAlt: 'Live map of incidents and response stations with counts of active emergencies',
     frame: 'landscape',
   },
   {
-    step: '05',
-    title: 'Partner Unit Dispatch',
-    summary:
-      'Verified Police, Fire, Hospital, Rescue, or Security terminals receive assigned emergencies and manage duty availability in real time.',
+    step: '04',
+    icon: 'Siren',
+    title: 'Response Team Is Notified',
+    summary: 'The operator assigns the appropriate police, fire, medical or rescue team.',
+    detail:
+      'The operator chooses the team. The assigned emergency then appears in that team’s mobile app, where the team also shows whether it is available or busy.',
     image: appPartnerTerminal,
-    imageAlt: 'Response partner mobile terminal showing verification and assigned emergencies',
+    imageAlt: 'Response team app showing a verified hospital, its availability and its assigned emergencies',
+    frame: 'mobile',
+  },
+  {
+    step: '05',
+    icon: 'Activity',
+    title: 'Response Progress Is Monitored',
+    summary: 'Operators and the citizen can follow the status of the request.',
+    detail:
+      'Status updates are visible at the command center. The citizen can see active, resolved and cancelled requests in the app, and operators can call them back.',
+    image: appRequestHistory,
+    imageAlt: 'Citizen app showing a list of emergency requests and the status of each one',
     frame: 'mobile',
   },
   {
     step: '06',
-    title: 'Tracking & Resolution Audit',
-    summary:
-      'Citizens view live progress and request history while Super Admins audit every dispatched unit, transcript, and resolution note.',
+    icon: 'CheckCircle2',
+    title: 'Incident Is Resolved and Recorded',
+    summary: 'The incident is closed and its full history is saved for review.',
+    detail:
+      'The record keeps the teams involved, status changes and resolution notes. Managers can review it later and export reports.',
     image: adminIncidentAudit,
-    imageAlt: 'Full incident lifecycle audit trail with AI summary and resolution timeline',
+    imageAlt: 'Incident history with assigned teams, status and resolution notes',
     frame: 'landscape',
+  },
+]
+
+export const FEATURE_GROUPS = [
+  {
+    icon: 'PhoneCall',
+    id: 'feature-emergency',
+    title: 'Emergency Management',
+    description: 'Receive emergencies from the mobile app or by phone and keep all the details together.',
+    points: [
+      'One-tap 911 calling and category-based reporting',
+      'Location, photos and videos attached to the report',
+      'Phone-call tickets for callers without internet',
+      'Medical details and emergency contacts shared in an SOS',
+    ],
+    benefit: 'Operators start with clearer information about who needs help and where.',
+    image: appEmergencyReport,
+    imageAlt: 'Emergency report screen with location and photo or video options',
+    frame: 'mobile',
+  },
+  {
+    icon: 'Siren',
+    id: 'feature-dispatch',
+    title: 'Dispatch and Response',
+    description: 'Operators assign the right team and stay in contact with the caller and responders.',
+    points: [
+      'Assign police, fire, hospital, rescue or security teams',
+      'Teams receive assignments in their own mobile app',
+      'See which teams are available or busy',
+      'Call transfer, three-way calls and caller callbacks',
+    ],
+    benefit: 'Everyone involved works from the same information, with fewer repeated calls.',
+    image: appIncomingCall,
+    imageAlt: 'Citizen phone showing an incoming call from the 911 operator',
+    frame: 'mobile',
+  },
+  {
+    icon: 'ClipboardList',
+    id: 'feature-incidents',
+    title: 'Incident Monitoring',
+    description: 'Follow each incident from the first report until it is closed.',
+    points: [
+      'Clear status for every incident',
+      'AI-written call summaries for operators to review',
+      'Duplicate reports linked to the main incident',
+      'Full history of actions and resolution notes',
+    ],
+    benefit: 'Supervisors can see what is open, what is resolved and who handled it.',
+    image: adminIncidentAudit,
+    imageAlt: 'Incident list with assigned teams, status and resolution notes',
+    frame: 'landscape',
+  },
+  {
+    icon: 'LayoutDashboard',
+    id: 'feature-dashboard',
+    title: 'Command Center Dashboard',
+    description: 'One view of current emergencies, teams and performance reports.',
+    points: [
+      'Live map of incidents, stations and response units',
+      'Incident reports across 18 emergency categories',
+      'Disaster warnings sent to selected areas by app and SMS',
+      'Reports exported to Excel (CSV) or PDF',
+    ],
+    benefit: 'Managers understand demand and plan resources without collecting data by hand.',
+    image: adminCategoryBreakdown,
+    imageAlt: 'Chart and table showing the number of incidents in each emergency category',
+    frame: 'landscape',
+  },
+  {
+    icon: 'Cctv',
+    id: 'feature-cameras',
+    title: 'AI Camera Monitoring',
+    description: 'Connected CCTV cameras can flag possible hazards for an operator to check.',
+    points: [
+      'Fire and smoke alerts',
+      'Possible weapon and intrusion alerts',
+      'Crowd counting and density view',
+      'Works with compatible existing IP cameras',
+    ],
+    benefit: 'Operators do not need to watch every camera all the time to notice a problem.',
+    image: realFireWarehouse,
+    imageAlt: 'Sample camera view of a fire at a warehouse loading bay',
+    frame: 'photo',
+    link: { label: 'See camera monitoring', href: '#solution-cameras' },
+  },
+  {
+    icon: 'TrafficCone',
+    id: 'feature-traffic',
+    title: 'Smart Traffic Monitoring',
+    description: 'Road cameras identify possible traffic violations and read number plates.',
+    points: [
+      'Speeding and red-light violations',
+      'Seat belt, helmet and phone-use checks',
+      'Stolen vehicle alerts',
+      'Operator review before any e-challan is issued',
+    ],
+    benefit: 'Traffic teams get organized evidence, and a person makes the final decision.',
+    image: realRedLightIntersection,
+    imageAlt: 'Sample camera view of a city intersection with a red signal',
+    frame: 'photo',
+    link: { label: 'See traffic and e-challan', href: '#solution-traffic' },
+  },
+]
+
+export const BENEFITS = [
+  {
+    icon: 'Handshake',
+    title: 'Better emergency coordination',
+    text: 'Police, fire, medical and rescue teams work from the same incident details.',
+  },
+  {
+    icon: 'Eye',
+    title: 'Improved incident visibility',
+    text: 'Operators and supervisors can see every open incident and its current status.',
+  },
+  {
+    icon: 'Monitor',
+    title: 'Centralized monitoring',
+    text: 'Calls, app reports, maps and camera alerts come together in one command center.',
+  },
+  {
+    icon: 'Share2',
+    title: 'Faster information sharing',
+    text: 'Location, photos and notes are shared with the assigned team from one record.',
+  },
+  {
+    icon: 'ListChecks',
+    title: 'Reduced manual coordination',
+    text: 'One incident record replaces scattered calls, paper notes and spreadsheets.',
+  },
+  {
+    icon: 'History',
+    title: 'Improved response tracking',
+    text: 'Each action is recorded with a time, so responses can be reviewed and improved.',
+  },
+]
+
+export const USE_CASES = [
+  {
+    icon: 'Building2',
+    title: 'City 911 centers',
+    description: 'Manage phone calls, app alerts and response teams in one place.',
+  },
+  {
+    icon: 'CloudLightning',
+    title: 'Disaster management',
+    description: 'Send flood, cyclone or heavy-rain warnings and evacuation details to affected areas.',
+  },
+  {
+    icon: 'Siren',
+    title: 'Multi-department response',
+    description: 'Bring police, fire, hospital, rescue and security teams into one shared process.',
+  },
+  {
+    icon: 'WifiOff',
+    title: 'Areas with weak internet',
+    description: 'Continue taking emergencies through normal mobile calls and operator-recorded tickets.',
   },
 ]
 
 export const SHOWCASE_TABS = [
   {
-    id: 'onboarding',
-    label: 'Before You Start',
-    description: 'First-launch permission disclosure, dual-role entry, and partner authentication screens.',
+    id: 'operator',
+    label: 'Command Center',
+    description: 'The screens operators use to view incidents, record calls and send public warnings.',
     items: [
       {
-        title: 'Before You Start — App Permissions',
-        caption: 'Clear first-download explanation of location, microphone, media, notification, and dialer usage.',
-        image: appBeforeStartPermissions,
-        frame: 'mobile',
+        title: 'Live Incident Map',
+        caption: 'See active emergencies, response stations and units on one map.',
+        image: cadLiveMap,
+        frame: 'landscape',
       },
       {
-        title: 'Role Selection (Citizen & Partner)',
-        caption: 'First-screen choice between citizen emergency OTP access and approved department sign-in.',
-        image: appRoleSelect,
-        frame: 'mobile',
+        title: 'Phone Call Ticket',
+        caption: 'Record an emergency phone call and mark the location on a map.',
+        image: cadVoiceTicket,
+        frame: 'modal',
       },
       {
-        title: 'Department Partner Sign-In',
-        caption: 'Dedicated credential login and onboarding portal for hospitals, police, fire, and rescue teams.',
-        image: appDepartmentLogin,
-        frame: 'mobile',
+        title: 'Disaster Warning',
+        caption: 'Send a warning with its severity and evacuation center to selected areas.',
+        image: cadDisasterBroadcast,
+        frame: 'modal',
       },
     ],
   },
   {
     id: 'mobile',
-    label: 'Citizen & Partner',
-    description: 'Citizen SOS intake, dispatcher callbacks, request history, and agency response terminals.',
+    label: 'Mobile Apps',
+    description: 'What citizens and response teams see on their phones.',
     items: [
       {
-        title: 'Citizen 911 SOS & Category Intake',
-        caption: 'One-tap emergency calling with dual Internet/GSM support and instant crisis categorization.',
+        title: 'Citizen: 911 and Reporting',
+        caption: 'Call 911 or choose the type of emergency to report.',
         image: appSosHome,
         frame: 'mobile',
       },
       {
-        title: 'Dispatcher Callback & History',
-        caption: 'Incoming 911 operator callbacks and full ticket tracking across Active, Resolved, and Cancelled states.',
+        title: 'Citizen: Request History',
+        caption: 'Follow active, resolved and cancelled requests.',
         image: appRequestHistory,
         frame: 'mobile',
       },
       {
-        title: 'Response Partner Terminal',
-        caption: 'Verified hospital, fire, police, and rescue terminal with live availability toggling and assigned queue.',
+        title: 'Response Team App',
+        caption: 'Set availability and view assigned emergencies.',
         image: appPartnerTerminal,
         frame: 'mobile',
       },
@@ -243,51 +356,51 @@ export const SHOWCASE_TABS = [
   },
   {
     id: 'admin',
-    label: 'Super Admin',
-    description: 'Incident lifecycle audits, 18-category breakdowns, KPI filters, and CSV/PDF reporting.',
+    label: 'Management',
+    description: 'The screens managers use to review incidents and prepare reports.',
     items: [
       {
-        title: 'Incident Lifecycle & AI Triage Audit',
-        caption: 'Unified view of ticket IDs, dispatched response units, AI call summaries, and resolution timelines.',
+        title: 'Incident History',
+        caption: 'Review assigned teams, call summaries and resolution notes.',
         image: adminIncidentAudit,
         frame: 'landscape',
       },
       {
-        title: 'Operational Performance & Exports',
-        caption: 'Timeframe-filtered KPIs with one-click CSV and PDF report export.',
+        title: 'Performance Reports',
+        caption: 'Filter results by date and export them to CSV or PDF.',
         image: adminReportAnalytics,
         frame: 'landscape',
       },
       {
-        title: 'Emergency Category Breakdown',
-        caption: 'Visual distribution and incident volume ranking across 18 emergency categories.',
+        title: 'Incidents by Category',
+        caption: 'See which types of emergencies are reported most often.',
         image: adminCategoryBreakdown,
         frame: 'landscape',
       },
     ],
   },
   {
-    id: 'operator',
-    label: 'Operator CAD',
-    description: 'Real-time dispatch map, offline voice call ticketing, and geo-targeted disaster warnings.',
+    id: 'onboarding',
+    label: 'Getting Started',
+    description: 'The first screens a new app user sees.',
     items: [
       {
-        title: 'Live Incident & GPS Dispatch Map',
-        caption: 'Real-time active emergency counters, station overlays, and auto-refreshing GPS markers.',
-        image: cadLiveMap,
-        frame: 'landscape',
+        title: 'App Permissions Explained',
+        caption: 'The app explains why it needs location, microphone and notifications.',
+        image: appBeforeStartPermissions,
+        frame: 'mobile',
       },
       {
-        title: 'Offline Voice Call Ticket Logger',
-        caption: 'Manual CAD ticket creation with landmark lookup and draggable OpenStreetMap pin.',
-        image: cadVoiceTicket,
-        frame: 'modal',
+        title: 'Choose a Role',
+        caption: 'Continue as a citizen or as an approved department.',
+        image: appRoleSelect,
+        frame: 'mobile',
       },
       {
-        title: 'Geo-Targeted Disaster Broadcast',
-        caption: 'Send hazard warnings, severity levels, and evacuation centers via FCM push + SMS.',
-        image: cadDisasterBroadcast,
-        frame: 'modal',
+        title: 'Department Sign-In',
+        caption: 'Sign-in for approved hospitals, police, fire and rescue teams.',
+        image: appDepartmentLogin,
+        frame: 'mobile',
       },
     ],
   },
@@ -296,129 +409,104 @@ export const SHOWCASE_TABS = [
 export const ECOSYSTEM_NODES = [
   {
     id: 'citizen-app',
-    role: 'Citizen Mobile App (Android & iOS)',
-    badge: 'Android & iOS · Intake',
-    accent: 'red',
-    description:
-      'Built for Android and iOS so OTP-verified citizens can trigger 911 voice calls (WebRTC or GSM), share GPS coordinates and scene media, receive callbacks, and monitor response progress.',
-    capabilities: ['One-tap 911 SOS', 'GPS + Photo/Video', 'History & live status'],
-    image: appSosHome,
-    imageAlt: 'Citizen mobile app emergency screen',
+    icon: 'Smartphone',
+    role: 'Citizen App',
+    badge: 'Android & iOS',
+    description: 'For the public to ask for help and follow their request.',
+    capabilities: ['Call 911 or send an SOS', 'Share location, photos and video', 'Track request status'],
   },
   {
     id: 'operator-cad',
-    role: 'Operator Live CAD',
-    badge: 'Web Console · Triage',
-    accent: 'blue',
-    description:
-      'Equips desk operators with a real-time GPS incident map, AI call triage summaries, offline voice ticket logging, unit dispatch controls, and disaster broadcasts.',
-    capabilities: ['Live GPS map', 'AI triage & linking', 'FCM + SMS alerts'],
-    image: cadLiveMap,
-    imageAlt: 'Operator live CAD dispatch map interface',
+    icon: 'Headset',
+    role: 'Operator Console',
+    badge: 'Web browser',
+    description: 'For desk operators to review incidents and coordinate the response.',
+    capabilities: ['View incidents on a live map', 'Assign response teams', 'Send public warnings'],
   },
   {
     id: 'partner-terminal',
-    role: 'Response Partner Terminal (Android & iOS)',
-    badge: 'Android & iOS · Field',
-    accent: 'emerald',
-    description:
-      'Mobile terminal for Android and iOS connecting verified hospitals, police stations, fire departments, rescue teams, and security units to receive dispatched emergencies.',
-    capabilities: ['Available / Busy status', 'Assigned incident queue', 'Resolved case log'],
-    image: appPartnerTerminal,
-    imageAlt: 'Response partner mobile terminal screen',
+    icon: 'Ambulance',
+    role: 'Response Team App',
+    badge: 'Android & iOS',
+    description: 'For police, fire, hospital, rescue and security teams in the field.',
+    capabilities: ['Receive assigned emergencies', 'Show available or busy', 'Review resolved cases'],
   },
   {
     id: 'super-admin',
-    role: 'Super Admin Operations',
-    badge: 'Web Console · Audit',
-    accent: 'slate',
-    description:
-      'Centralizes operator credentials and shift rosters, station verification approvals, category analytics, CSV/PDF exports, and immutable security audit logs.',
-    capabilities: ['Station approvals', 'Shift & IP audit logs', 'KPI & CSV/PDF exports'],
-    image: adminReportAnalytics,
-    imageAlt: 'Super Admin operational analytics console',
+    icon: 'UserCog',
+    role: 'Management Console',
+    badge: 'Web browser',
+    description: 'For supervisors to manage staff, departments and reports.',
+    capabilities: ['Approve departments', 'Manage operators and shifts', 'Export reports'],
   },
 ]
 
-export const USE_CASES = [
+export const GIS_SCENARIOS = [
   {
-    icon: 'Building2',
-    title: 'City & Municipal 911 Centers',
-    description:
-      'Consolidate voice calls, mobile SOS alerts, and live GPS unit tracking into a single dispatcher workflow instead of juggling disconnected tools.',
-    benefit: 'Structured triage from intake to closure',
-    image: cadLiveMap,
-    imageAlt: 'Live municipal 911 CAD dispatch map and incident counters',
-    frame: 'landscape',
+    id: 'citizen-sos',
+    label: 'Citizen SOS',
+    steps: [
+      'A citizen sends an SOS from the mobile app.',
+      'The operator sees the location and caller details.',
+      'The operator assigns a suitable nearby team.',
+    ],
   },
   {
-    icon: 'CloudLightning',
-    title: 'Disaster & Early Warning Operations',
-    description:
-      'Target severe weather, typhoon, or flood advisories to affected Barangays or entire regions with evacuation center details over FCM and SMS.',
-    benefit: 'Geo-targeted public safety alerts',
-    image: cadDisasterBroadcast,
-    imageAlt: 'Disaster early warning broadcast configuration modal',
-    frame: 'modal',
+    id: 'stolen-vehicle',
+    label: 'Stolen Vehicle',
+    steps: [
+      'A road camera reads a number plate on the watchlist.',
+      'The operator checks the match and its location.',
+      'The operator contacts a nearby patrol team.',
+    ],
   },
   {
-    icon: 'Siren',
-    title: 'Multi-Agency Response Coordination',
-    description:
-      'Coordinate verified Police, Fire, Hospital/EMS, Rescue, and Security departments with live terminal availability and shared incident context.',
-    benefit: 'Unified cross-department visibility',
-    image: appPartnerTerminal,
-    imageAlt: 'Verified hospital response terminal with live availability toggle',
-    frame: 'mobile',
-  },
-  {
-    icon: 'WifiOff',
-    title: 'Low-Connectivity & Offline Intake',
-    description:
-      'Keep emergency intake working when mobile data fails using cellular GSM fallback links and operator-logged offline voice call tickets.',
-    benefit: 'Reliable intake with or without data',
-    image: cadVoiceTicket,
-    imageAlt: 'Offline 911 voice call ticket logging modal with map pin',
-    frame: 'modal',
+    id: 'traffic-diversion',
+    label: 'Crowd and Traffic',
+    steps: [
+      'Cameras show that an area is becoming crowded.',
+      'The operator reviews the suggested traffic diversion.',
+      'Traffic teams are informed and a public notice is sent.',
+    ],
   },
 ]
 
 export const SECURITY_CONTROLS = [
   {
     icon: 'KeyRound',
-    title: 'Role & Badge-Verified Access',
+    title: 'Access based on role',
     description:
-      'Separate portals for Super Admins, shift-assigned Desk Operators (Badge ID + passcode), OTP-verified citizens, and approved response departments.',
+      'Citizens, operators, response teams and managers each have a separate sign-in for their own role.',
   },
   {
     icon: 'ShieldCheck',
-    title: 'Immutable Security & IP Audit Trail',
+    title: 'Important actions are recorded',
     description:
-      'Every critical action—verifications, status transitions, duplicate merges, and cancellations—is recorded with actor badge ID, timestamp, and client IP.',
+      'Key actions are logged with the operator ID, time and network address, so they can be checked later.',
   },
   {
     icon: 'Clock',
-    title: 'Operator Duty Shift Accountability',
+    title: 'Clear shift responsibility',
     description:
-      'Track operator shift sign-ins (Morning, Evening, Night rosters) and manage active desk credentials from the Super Admin Operations console.',
+      'Operator sign-ins are linked to morning, evening and night shifts, so it is clear who was on duty.',
   },
   {
     icon: 'Lock',
-    title: 'Encrypted VoIP & Consent-Based Privacy',
+    title: 'Protected calls and evidence',
     description:
-      'Live WebRTC audio streams are encrypted in transit, and citizen safety profiles share personal details and GPS location only upon confirmed emergencies.',
+      'In-app calls are encrypted in transit. Recordings and media get a digital fingerprint (SHA-256) that helps reveal later changes.',
   },
 ]
 
 export const SECURITY_ASSETS = [
   {
-    title: 'Security & Operational Audit Trail Logs',
-    caption: 'Timestamped record of actor badge IDs, incident state transitions, merge actions, and client IPs.',
+    title: 'Activity Log',
+    caption: 'Shows who did what, and when.',
     image: adminSecurityAudit,
   },
   {
-    title: 'Operator Duty Shift Roster',
-    caption: 'Real-time audit log tracking verified operator logins by badge ID and assigned duty shift.',
+    title: 'Operator Shift Record',
+    caption: 'Shows operator sign-ins for each shift.',
     image: adminShiftRoster,
   },
 ]
@@ -426,245 +514,256 @@ export const SECURITY_ASSETS = [
 export const FIRST_LAUNCH_PERMISSIONS = [
   {
     icon: 'MapPin',
-    title: 'Your Location',
+    title: 'Location',
     description:
-      'Sent with your emergency so help can find you—only when you report or call, never tracked in the background for citizens.',
+      'Shared when a citizen calls or reports an emergency. Citizens are not tracked in the background.',
   },
   {
     icon: 'Mic',
     title: 'Microphone',
-    description:
-      'Used for recorded in-app voice calls between you, the 911 dispatch desk, and the assigned response team.',
+    description: 'Used for recorded in-app calls with the 911 desk and response team.',
   },
   {
     icon: 'Camera',
-    title: 'Camera, Photos & Videos',
-    description:
-      'Accessed only when you choose to attach scene photos or video evidence to an emergency report.',
+    title: 'Camera and photos',
+    description: 'Used only when the citizen chooses to attach a photo or video.',
   },
   {
     icon: 'Bell',
     title: 'Notifications',
-    description:
-      'Delivers incoming 911 lock-screen calls, dispatch & arrival status updates, and public safety alerts.',
+    description: 'Used for 911 callbacks, status updates and public safety alerts.',
   },
   {
     icon: 'Phone',
-    title: 'Phone Dialer',
-    description:
-      'Opens your phone dialer only when you opt to place a cellular call—such as when internet connectivity is unavailable.',
+    title: 'Phone dialer',
+    description: 'Opened only when the citizen chooses a normal mobile call, for example without internet.',
   },
   {
     icon: 'Eye',
-    title: 'Who Sees Your Information',
-    description:
-      'Details are transmitted encrypted to the 911 desk and dispatched responders; every viewing of attached media is audit-logged.',
+    title: 'Who sees the information',
+    description: 'The 911 desk and assigned responders. Each view of attached media is recorded.',
   },
 ]
 
 export const ONBOARDING_SCREENS = [
   {
-    title: 'Before You Start — Permissions',
-    caption: 'Transparent first-launch disclosure explaining each permission before system prompts appear.',
-    image: appBeforeStartPermissions,
-  },
-  {
-    title: 'Privacy & Explicit Consent',
-    caption: 'Shows who sees emergency data, responder route rules, and requires Terms & Privacy agreement.',
+    title: 'Privacy and Consent',
+    caption: 'Explains who sees emergency data and asks for agreement.',
     image: appBeforeStartConsent,
   },
   {
-    title: 'Verify Your Mobile',
-    caption: 'Mobile number entry (+63) used strictly for identity verification and emergency callbacks.',
+    title: 'Mobile Number',
+    caption: 'Used to verify the user and for emergency callbacks.',
     image: appMobileVerify,
   },
   {
-    title: '6-Digit OTP Verification',
-    caption: 'Confirms a verified phone number before an emergency request can be submitted.',
+    title: 'Verification Code',
+    caption: 'Confirms the phone number before a request can be sent.',
     image: appOtpVerify,
   },
 ]
 
-export const HERO_KPI_BADGES = [
-  { value: '<150ms', label: 'Edge AI Inference' },
-  { value: '99.5%', label: 'Camera SLA Uptime' },
-  { value: '<30 Sec', label: '911 CAD Dispatch' },
-  { value: '4-Stage', label: 'Factory Device Audit' },
+export const COMMAND_CENTER_MODES = [
+  {
+    id: 'live-map',
+    label: 'Live Map',
+    flow: '911 call or app report → Live map → Response team',
+    note: 'Operators see each report on the map and choose the team to send.',
+    images: [{ ...HERO_ASSETS.cad, width: 1917, height: 790 }],
+  },
+  {
+    id: 'calls-warnings',
+    label: 'Calls and Warnings',
+    flow: 'Phone call → Call ticket → Location marked on the map',
+    note: 'Operators record phone calls and send disaster warnings to selected areas.',
+    images: [
+      {
+        src: cadVoiceTicket,
+        alt: 'Form used by an operator to record a 911 phone call and mark its location on a map',
+        title: 'Phone Call Ticket',
+        caption: 'Record an emergency phone call and mark the location on a map.',
+        width: 603,
+        height: 777,
+      },
+      {
+        src: cadDisasterBroadcast,
+        alt: 'Form used to send a disaster warning with its type, severity, area and safety steps',
+        title: 'Disaster Warning',
+        caption: 'Send a warning with its severity and evacuation center to selected areas.',
+        width: 602,
+        height: 771,
+      },
+    ],
+  },
+  {
+    id: 'citizen-app',
+    label: 'Citizen App',
+    flow: 'Open the app → Report the emergency → Track the request',
+    note: 'Citizens call 911, send a report with photos or video, and follow its status.',
+    images: [
+      { ...HERO_ASSETS.mobile, width: 712, height: 1600 },
+      {
+        src: appEmergencyReport,
+        alt: 'App screen for sending a fire report with location, photo, video and a short note',
+        title: 'Emergency Report',
+        caption: 'Add a photo, video or note and send the report with your location.',
+        width: 712,
+        height: 1600,
+      },
+      {
+        src: appRequestHistory,
+        alt: 'App screen listing past emergency requests and their status',
+        title: 'Request History',
+        caption: 'See every request and its current status.',
+        width: 712,
+        height: 1600,
+      },
+    ],
+  },
 ]
 
 export const LIVEFEED_MODES = [
   {
     id: 'outdoor-anpr',
-    label: '1. Outdoor Traffic & ANPR',
-    pipeline: 'RTSP → FFmpeg → MediaMTX → NVIDIA Edge → Command Wall',
-    status: 'Advisory AI + Human Verification Enabled',
-    detections: [
-      { tag: 'CAM_01 · CABIN OCR', label: 'ANPR: RJ14 CO 9876 · No Seatbelt', severity: 'alert' },
-      { tag: 'SIGNAL_JN_04 · RADAR', label: 'Speed: 44 KM/H · Signal OK', severity: 'ok' },
-    ],
+    label: 'Traffic',
+    flow: 'Road camera → AI check → Operator review → Action',
+    note: 'Road cameras read number plates and flag possible violations for an operator to review.',
   },
   {
     id: 'sos-radar',
-    label: '2. 911 SOS & Crowd Radar',
-    pipeline: 'Android/iOS SOS → Auto-GPS + Media → Avyukta Dialer → CAD Map',
-    status: 'WebRTC VoIP + GSM Fallback Active',
-    detections: [
-      { tag: '911 SOS · #INC-2026-084', label: 'GPS Locked · Nearest Unit 1.4 km (2m)', severity: 'alert' },
-      { tag: 'CROWD RADAR · ZONE B', label: 'Headcount: 1,428 · 3.8/m² Diversion Ready', severity: 'ok' },
-    ],
+    label: 'SOS and Crowd',
+    flow: 'SOS app → Location → Operator review → Response team',
+    note: 'An SOS location, a nearby response unit and a crowded area shown together.',
   },
   {
     id: 'indoor-hrms',
-    label: '3. Indoor HRMS & Factory',
-    pipeline: 'Indoor IP CCTV → Face & Dwell AI → Payroll / 4-Stage QC Vault',
-    status: 'Floor Occupancy: 88% Live (44 / 50 Present)',
-    detections: [
-      { tag: 'DESK #101 · ACTIVE', label: 'Task: 4h 30m · Phone Distraction: 0m', severity: 'ok' },
-      { tag: 'LINE B · STAGE 4 QC', label: 'Device Audit: PCB → Sub-Assembly → Burn-In → 100% QC', severity: 'ok' },
-    ],
+    label: 'Workplace',
+    flow: 'Indoor camera → AI check → Attendance and activity view',
+    note: 'Indoor cameras show attendance and workstation activity.',
   },
 ]
 
-export const OUTDOOR_VISION_SCENARIOS = [
-  {
-    id: 'seatbelt-mobile',
-    badge: 'CABIN VISION + ANPR',
-    alertTag: 'NO SEATBELT + MOBILE [98.4%]',
-    cameraId: 'CAM_01 · CABIN OCR LIVE',
-    title: 'Seat Belt & Mobile Usage While Driving',
-    description:
-      'Through-windshield AI flags unfastened seatbelts and handheld phone use with instant license plate binding.',
-  },
-  {
-    id: 'red-light-speed',
-    badge: 'SIGNAL SYNC + RADAR',
-    alertTag: 'RED LIGHT + 86 KM/H [LIMIT 50]',
-    cameraId: 'SIGNAL_JN_04 · RLVD + RADAR',
-    title: 'Red Light Crossing & Speed Detection',
-    description:
-      'Synchronizes with red signal phases and virtual speed traps to capture stop-line jumps and overspeeding.',
-  },
+export const PUBLIC_SAFETY_SCENARIOS = [
   {
     id: 'fire-smoke',
-    badge: 'HAZARD & DISASTER AI',
-    alertTag: 'FIRE & SMOKE DETECTED [98.4%]',
-    cameraId: 'CAM_07 · EARLY FIRE VISION',
-    title: 'Early Fire & Smoke Plume Detection',
-    description:
-      'Detects nascent flame signatures and rising smoke plumes within seconds to alert Fire Brigade & 911 CAD.',
+    title: 'Fire and Smoke',
+    description: 'Flags visible flames or smoke so an operator can check and alert the fire team.',
   },
   {
     id: 'weapon-intrusion',
-    badge: 'CRITICAL THREAT AI',
-    alertTag: 'WEAPON DETECTED · P1 ESCALATE',
-    cameraId: 'TRANSIT_GATE_02 · ARMED ALERT',
-    title: 'Weapon Detection & Intrusion',
-    description:
-      'Identifies brandished firearms or bladed weapons at stations, campuses, and restricted perimeters for instant dispatch.',
+    title: 'Weapons and Intrusion',
+    description: 'Flags a possible weapon or a person entering a restricted area.',
   },
   {
     id: 'crowd-headcount',
-    badge: 'CROWD & MOBILITY AI',
-    alertTag: 'HEADCOUNT: 1,428 · 3.8/m²',
-    cameraId: 'DIVERSION ROUTE B ACTIVE',
-    title: 'Crowd Head Count & Diversion Predictions',
-    description:
-      'Real-time head counting and density heatmaps for rallies, festivals, and predictive traffic diversion routing.',
+    title: 'Crowd Monitoring',
+    description: 'Estimates crowd size at events and helps teams plan traffic diversions.',
   },
   {
     id: 'littering-dumping',
-    badge: 'SMART MUNICIPAL AI',
-    alertTag: 'LITTERING DETECTED · SWACHH AI',
-    cameraId: 'WARD_ZONE_09 · CIVIC',
-    title: 'Public Littering & Illegal Dumping',
-    description:
-      'Tracks object-throw trajectories from pedestrians or vehicles and links vehicle plates to municipal penalty notices.',
+    title: 'Littering and Dumping',
+    description: 'Flags littering or illegal dumping for the municipal team to review.',
+  },
+]
+
+export const TRAFFIC_SCENARIOS = [
+  {
+    id: 'seatbelt-mobile',
+    title: 'Seat Belt and Phone Use',
+    description: 'Flags drivers without a seat belt or using a phone, with the vehicle number.',
+  },
+  {
+    id: 'red-light-speed',
+    title: 'Red Light and Speeding',
+    description: 'Records vehicles that cross on a red signal or go over the speed limit.',
   },
   {
     id: 'dui-behavioral',
-    badge: 'BEHAVIORAL TRAFFIC AI',
-    alertTag: 'ERRATIC / DUI PATTERN · NAKABANDI',
-    cameraId: 'CORRIDOR_03 · CHECKPOINT',
-    title: 'Drink & Drive Behavioral Flagging',
-    description:
-      'Flags erratic lane weaving, wrong-way driving, and sudden speed drops to alert downstream breathalyzer checkpoints.',
+    title: 'Unsafe Driving',
+    description: 'Flags weaving, wrong-way driving and sudden slowing so a checkpoint can be alerted.',
   },
   {
     id: 'watchlist-reid',
-    badge: 'WATCHLIST & RE-ID ENGINE',
-    alertTag: 'SUSPECT RE-ID [94.2%] + STOLEN PLATE',
-    cameraId: 'ANPR_GATE_12 · INTERCEPT',
-    title: 'Criminal Tracking & Stolen Vehicle ANPR',
-    description:
-      'Cross-camera person Re-ID and fuzzy-match ANPR blacklist alerts trace stolen vehicles and wanted suspects across zones.',
+    title: 'Stolen Vehicles and Watchlists',
+    description: 'Alerts operators when a listed vehicle or person may have been seen on camera.',
   },
 ]
 
 export const ECHALLAN_STAGES = [
   {
     step: '01',
-    title: 'AI Vision & ANPR',
-    points: ['Seatbelt / Phone / RLVD', 'Speed Radar & Helmet', 'OCR Plate Extraction', 'SHA-256 Evidence Clip'],
-    badge: 'Edge Latency <150ms',
+    title: 'Camera flags a violation',
+    points: [
+      'Speeding, red light, seat belt, helmet or phone use',
+      'Number plate is read',
+      'Evidence clip is saved',
+    ],
   },
   {
     step: '02',
-    title: 'Vahan & Sarathi API',
-    points: ['NIC Central RTO Lookup', 'Vehicle Class & Owner', 'Registered Mobile No.', 'Driving Licence Binding'],
-    badge: 'TLS 1.3 Encrypted API',
+    title: 'Vehicle details are found',
+    points: [
+      'Vehicle and owner lookup through Vahan',
+      'Licence lookup through Sarathi',
+      'Registered mobile number',
+    ],
   },
   {
     step: '03',
-    title: 'Human Review & Fine',
-    points: ['Operator Snapshot Audit', 'MV Act Section Rule Map', 'Official E-Challan PDF', 'Unique Challan ID Gen'],
-    badge: 'Zero False-Positive Gate',
+    title: 'An operator reviews it',
+    points: [
+      'Evidence is checked by a person',
+      'Correct Motor Vehicles Act section is selected',
+      'E-challan PDF is created',
+    ],
   },
   {
     step: '04',
-    title: 'Omnichannel Notice',
-    points: ['Instant SMS Payment Link', 'WhatsApp Proof + PDF', 'mParivahan & DigiLocker', 'AI Voice Call Reminder'],
-    badge: 'Avyukta WhatsApp + IVR',
+    title: 'The owner is notified',
+    points: ['SMS with a payment link', 'WhatsApp message with proof and PDF', 'Reminder by voice call'],
   },
   {
     step: '05',
-    title: 'UPI / Portal Settlement',
-    points: ['1-Click UPI / NetBanking', 'eChallan.parivahan.nic.in', 'Instant Digital Receipt', 'Auto-Clear RTO Hold'],
-    badge: '60-Day Standard Window',
+    title: 'The fine is paid',
+    points: ['UPI or net banking', 'Government eChallan portal', 'Digital receipt'],
   },
   {
     step: '06',
-    title: 'RC Lock & Virtual Court',
-    points: ['Auto-Transfer at 60 Days', 'Virtual Court Summons', '120-Day RC/NOC Freeze', 'Fitness/Permit Block'],
-    badge: 'Automated Legal Escalation',
+    title: 'Unpaid cases move forward',
+    points: [
+      'Transfer to Virtual Court after 60 days',
+      'RC / NOC restrictions after 120 days',
+      'Fitness and permit restrictions',
+    ],
   },
 ]
 
 export const RAJASTHAN_BENCHMARKS = [
   {
-    label: 'MoRTH / PIB 5-Yr Total',
+    label: '5-year total',
     value: '58.56 Lakh',
-    detail: '58,55,678 E-Challans Issued',
-    source: 'pib.gov.in (Rajya Sabha Data)',
+    detail: '58,55,678 e-challans issued',
+    source: 'pib.gov.in (Rajya Sabha data)',
     href: 'https://pib.gov.in',
   },
   {
-    label: '5-Yr Realized Revenue',
+    label: 'Collected in 5 years',
     value: '₹1,393.48 Cr',
-    detail: '~₹278.7 Cr / Year Avg. Collected',
+    detail: 'About ₹278.7 Cr per year',
     source: 'echallan.parivahan.nic.in',
     href: 'https://echallan.parivahan.nic.in',
   },
   {
-    label: '2025 Annual Challans',
+    label: 'Challans in 2025',
     value: '34.56 Lakh',
-    detail: '27.61L Police + 6.95L Transport Dept',
+    detail: '27.61 lakh Police + 6.95 lakh Transport Dept',
     source: 'Rajasthan Assembly / gomechanic.in',
     href: 'https://gomechanic.in',
   },
   {
-    label: '2026 E-Detection Gap',
-    value: '91.4% Pending',
-    detail: '1.79L Paid (₹77 Cr) of 20.83L Issued',
+    label: 'Unpaid in 2026',
+    value: '91.4%',
+    detail: '1.79 lakh paid (₹77 Cr) of 20.83 lakh issued',
     source: 'bhaskar.com (Transport HQ)',
     href: 'https://www.bhaskar.com',
   },
@@ -674,175 +773,150 @@ export const RAJASTHAN_VIOLATION_BREAKDOWN = [
   { rank: '1', label: 'Overspeeding', volume: '12.06 Lakh', share: 43.7 },
   { rank: '2', label: 'Red Light, Mobile & Lane', volume: '7.67 Lakh', share: 27.8 },
   { rank: '3', label: 'Riding Without Helmet', volume: '5.23 Lakh', share: 18.9 },
-  { rank: '4', label: 'No Seat-Belt', volume: '1.96 Lakh', share: 7.1 },
+  { rank: '4', label: 'No Seat Belt', volume: '1.96 Lakh', share: 7.1 },
   { rank: '5', label: 'Drunk Driving', volume: '0.69 Lakh', share: 2.5 },
 ]
 
-export const RAJASTHAN_BENCHMARK_PROMPT =
-  '[INDICATOR PROMPT — RAJASTHAN E-CHALLAN BENCHMARK]: Per MoRTH Rajya Sabha data (pib.gov.in / echallan.parivahan.nic.in), Rajasthan recorded 58,55,678 e-challans and ₹1,393.48 Cr revenue over 5 years (~₹278.7 Cr/yr). Per Rajasthan Assembly 2025 data (gomechanic.in), 34.56 lakh challans were issued (27.61L Police + 6.95L Transport: 12.06L overspeeding, 5.23L helmet, 1.96L seatbelt, 0.69L drunk driving). Per Rajasthan Transport HQ E-Detection figures (bhaskar.com), out of 20.83 lakh e-detection challans generated, only 1.79 lakh (8.6%, ₹77 Cr) were paid while 19.04+ lakh (91.4%) remain pending (3.73+ lakh in Jaipur RTO-I & II). Deploying Avyukta 24x7 AI CCTV/ANPR + Automated WhatsApp/IVR Recovery & 120-Day RC Lock workflows targets an indicative 45%–65% disposal rate (~₹380 Cr–₹620+ Cr/yr indicative recovery).'
-
-export const FACTORY_AUDIT_STAGES = [
-  { stage: 'Stage 1: 25%', label: 'PCB & Chassis Scan', tone: 'sky' },
-  { stage: 'Stage 2: 50%', label: 'Sub-Assembly Dwell', tone: 'indigo' },
-  { stage: 'Stage 3: 75%', label: 'Burn-In & PPE Check', tone: 'amber' },
-  { stage: 'Stage 4: 100%', label: 'Final QC & Dispatch', tone: 'emerald' },
-]
+// Text placed on the clipboard by the "Copy these figures" button.
+export const RAJASTHAN_BENCHMARK_SUMMARY = [
+  'Rajasthan e-challan figures',
+  '- 58,55,678 e-challans and ₹1,393.48 Cr collected over 5 years (pib.gov.in, echallan.parivahan.nic.in)',
+  '- 2025: 34.56 lakh challans, 27.61 lakh by Police and 6.95 lakh by the Transport Department (Rajasthan Assembly / gomechanic.in)',
+  '- 2025 Police breakdown: 12.06 lakh overspeeding, 5.23 lakh helmet, 1.96 lakh seat belt, 0.69 lakh drunk driving',
+  '- 2026: 20.83 lakh camera-based challans issued, 1.79 lakh paid (₹77 Cr), 91.4% pending (bhaskar.com)',
+].join('\n')
 
 export const SIMULATOR_REGIONS = [
   {
     id: 'rajasthan',
     label: 'Full Rajasthan',
-    baselineVolume: '20.83 Lakh / yr',
-    baselineNote: 'E-Detection Challans Generated · Disposal: 8.6% · Realized: ₹77 Cr',
-    proposedVolume: '52.0+ Lakh / yr',
-    proposedNote: '24×7 AI CCTV + ANPR + Signal AI · Disposal: 55% (Indicative) · Projected: ₹540+ Cr / yr',
+    baselineVolume: '20.83 Lakh / year',
+    baselineNote: 'Camera-based challans issued, with 8.6% settled.',
+    proposedVolume: '52.0+ Lakh / year',
+    proposedNote: 'Assumes round-the-clock camera coverage and 55% of challans settled.',
     currentRevenue: '₹77 Cr',
-    projectedRevenue: '₹540+ Cr (Indicative)',
+    projectedRevenue: '₹540+ Cr / year',
   },
   {
     id: 'jaipur',
     label: 'Jaipur RTO (I & II)',
-    baselineVolume: '4.10+ Lakh / yr',
-    baselineNote: '3.73+ Lakh E-Detection Challans Pending Recovery in Jaipur RTO-I & II',
-    proposedVolume: '12.5+ Lakh / yr',
-    proposedNote: 'Junction RLVD + Cabin OCR + Automated WhatsApp/IVR 120-Day RC Lock Recovery',
+    baselineVolume: '4.10+ Lakh / year',
+    baselineNote: 'More than 3.73 lakh camera-based challans are waiting for payment.',
+    proposedVolume: '12.5+ Lakh / year',
+    proposedNote: 'Assumes junction cameras with WhatsApp and voice-call reminders.',
     currentRevenue: '₹18 Cr',
-    projectedRevenue: '₹135+ Cr (Indicative)',
+    projectedRevenue: '₹135+ Cr / year',
   },
   {
     id: 'jodhpur-udaipur',
     label: 'Jodhpur / Udaipur',
-    baselineVolume: '3.40+ Lakh / yr',
-    baselineNote: 'Highway Speed Radar & City Corridor E-Detection Backlog',
-    proposedVolume: '9.8+ Lakh / yr',
-    proposedNote: 'Corridor ANPR + Helmet/Seatbelt AI + Instant UPI Notice Settlement',
+    baselineVolume: '3.40+ Lakh / year',
+    baselineNote: 'Pending challans from highway and city road cameras.',
+    proposedVolume: '9.8+ Lakh / year',
+    proposedNote: 'Assumes road cameras, helmet and seat belt checks, and UPI payment links.',
     currentRevenue: '₹14 Cr',
-    projectedRevenue: '₹105+ Cr (Indicative)',
+    projectedRevenue: '₹105+ Cr / year',
   },
 ]
 
 export const INDOOR_HRMS_ITEMS = [
   {
-    step: '01',
-    title: 'Contactless Face Attendance',
-    description:
-      'Auto-logs check-in/out at entry gates & bays with zero buddy-punching and direct sync to Avyukta Payroll.',
+    title: 'Face-Based Attendance',
+    description: 'Records staff check-in and check-out at the entrance and sends attendance to payroll.',
+    image: adminShiftRoster,
+    imageAlt: 'Shift record listing operator sign-ins',
   },
   {
-    step: '02',
-    title: 'Seat Dwell & Task Time',
-    description:
-      'Polygon geofencing over desks & workstations tracks exact active task time vs. idle/break time against 6.5-hr daily targets.',
+    title: 'Workstation Activity',
+    description: 'Shows active and idle time at desks, floor occupancy and phone use in work areas.',
+    image: indoorHrmsMonitoring,
+    imageAlt: 'Office camera view with workstation activity labels',
   },
   {
-    step: '03',
-    title: 'Phone Distraction & Occupancy',
-    description:
-      'Detects unauthorized smartphone usage on production lines and monitors live floor occupancy heatmaps.',
+    title: 'Factory Quality Stages',
+    description: 'Tracks each item through component scan, assembly, testing and the final quality check.',
+    image: realFactoryStageAudit,
+    imageAlt: 'Sample camera view of an electronics assembly line',
+  },
+]
+
+export const FACTORY_AUDIT_STAGES = [
+  { stage: '25%', label: 'Component scan' },
+  { stage: '50%', label: 'Assembly' },
+  { stage: '75%', label: 'Testing and safety gear check' },
+  { stage: '100%', label: 'Final quality check' },
+]
+
+export const WORKPLACE_EXTRAS = [
+  {
+    title: 'Daily work plans',
+    description: 'Staff record a start-of-day plan and an end-of-day update on mobile or web.',
   },
   {
-    step: '04',
-    title: '4-Stage Factory Device Audit',
-    description:
-      'Tracks physical assets & assemblies across Stage 1 (25% PCB Scan) → Stage 2 (50% Sub-Assembly) → Stage 3 (75% Burn-In & PPE) → Stage 4 (100% Final QC).',
+    title: 'Team mood check',
+    description: 'The “Happy Code” check-in helps managers follow team morale.',
+  },
+  {
+    title: 'Shifts and payroll',
+    description: 'Attendance, shift and compliance records support payroll processing.',
   },
 ]
 
 export const HARDWARE_PIPELINE = [
-  { stage: '01', title: 'ANPR & IP CCTV', spec: 'RTSP / ONVIF Streams' },
-  { stage: '02', title: 'NVIDIA Edge AI', spec: 'Jetson Orin / Xavier' },
-  { stage: '03', title: 'GPU Central Server', spec: '24-Core DC / RTX 4090' },
-  { stage: '04', title: 'Avyukta SSO', spec: 'Web + Android & iOS' },
-]
-
-export const GIS_SCENARIOS = [
   {
-    id: 'citizen-sos',
-    label: '911 Citizen SOS',
-    incidentId: '#INC-2026-084',
-    summary: 'GPS Locked · Nearest Unit: 1.4 km (2m)',
-    activeFlow: 'Citizen Mobile App 1-Tap SOS → Auto-GPS + Photo/Audio → 911 Dialer Screen-Pop',
-    unit: 'PATROL / EMS UNIT #04',
-    camera: 'ANPR CAM #12',
-    sla: 'Dispatch SLA: <30 Seconds',
+    stage: '1',
+    title: 'Cameras',
+    description: 'Compatible existing IP cameras or number-plate cameras',
+    spec: 'RTSP / ONVIF',
   },
   {
-    id: 'stolen-vehicle',
-    label: 'Stolen Vehicle Intercept',
-    incidentId: '#ANPR-2026-119',
-    summary: 'Watchlist Match [94.2%] · Corridor Intercept Armed',
-    activeFlow: 'ANPR Gate Blacklist Hit → Live CAD Map Pin → Nearest PCR Van 3-Way Dispatch',
-    unit: 'PCR INTERCEPTOR #09',
-    camera: 'HIGHWAY ANPR #07',
-    sla: 'Edge Alert: <150ms',
+    stage: '2',
+    title: 'On-site AI device',
+    description: 'Checks the video close to the camera',
+    spec: 'NVIDIA Jetson',
   },
   {
-    id: 'traffic-diversion',
-    label: 'Traffic Diversion',
-    incidentId: '#CROWD-2026-031',
-    summary: 'Density 3.8/m² · Diversion Route B Recommended',
-    activeFlow: 'Crowd Headcount Heatmap → Signal Sync & Barangay FCM+SMS Public Safety Advisory',
-    unit: 'TRAFFIC CONTROL #02',
-    camera: 'JUNCTION CAM #04',
-    sla: 'Live Telemetry Sync',
+    stage: '3',
+    title: 'Central server',
+    description: 'Brings together alerts from all locations',
+    spec: 'GPU server',
+  },
+  {
+    stage: '4',
+    title: 'Operator screen',
+    description: 'Staff review alerts on web or mobile',
+    spec: 'Single sign-on',
   },
 ]
 
-export const DIALER_CAPABILITIES = [
-  {
-    title: 'Avyukta Predictive & Inbound Dialer',
-    detail: 'Instant caller screen-pop showing verified mobile number, GPS coordinates, and prior incident history.',
-  },
-  {
-    title: '1-Click Warm Transfer & 3-Way Conference',
-    detail: 'Bridge citizens directly with Police, Fire Brigade, Hospital/EMS, or Rescue units in one click.',
-  },
-  {
-    title: 'Extended Medical Profile & Allergies',
-    detail: 'Shares citizen blood group, allergies, medical notes, and emergency contacts upon SOS confirmation.',
-  },
-  {
-    title: 'SHA-256 Evidence Vault',
-    detail: 'Cryptographically hashes recorded voice calls, CCTV clips, and uploaded media for immutable audit trails.',
-  },
-]
-
-export const DRIVE_VIDEO_DEMOS = [
+export const VIDEO_DEMOS = [
   {
     id: '911-sos-video',
-    badge: '911 MOBILE SOS WALKTHROUGH',
-    title: '911 Citizen SOS App & GPS Alert Flow',
+    platformTag: 'Mobile app and command center',
+    title: 'Citizen SOS App',
     description:
-      'See one-tap SOS raising on Android & iOS, live GPS capture, and instant Command Center agent screen-pop.',
-    fileName: '911_SOS.mp4',
-    platformTag: 'iOS + Android + CAD',
-    duration: '01:42',
+      'See how a citizen sends an SOS from a phone and how it reaches the command center with a location.',
     posterImage: cadLiveMap,
     secondaryImage: appSosHome,
     previewKind: 'mobile-cad',
-    driveId: '1PyEvaSZx4V_gvWdJqFRobo1SlLoB8EK1',
+    portrait: true, // recorded on a phone, so it needs a tall player
     driveUrl: 'https://drive.google.com/file/d/1PyEvaSZx4V_gvWdJqFRobo1SlLoB8EK1/view',
-    previewUrl: 'https://drive.google.com/file/d/1PyEvaSZx4V_gvWdJqFRobo1SlLoB8EK1/preview',
+    src: citizenSosVideo,
   },
   {
     id: 'avy-command-video',
-    badge: 'AI COMMAND CENTER DEMO',
-    title: 'Avyukta AI CCTV Video Wall & Dispatch Console',
+    platformTag: 'Camera monitoring',
+    title: 'Command Center and Camera Wall',
     description:
-      'Live multi-camera RTSP streaming, ANPR plate deconvolution, alert verification, and department dispatch.',
-    fileName: 'avy command center.mp4',
-    platformTag: 'LiveFeed™ Video Wall',
-    duration: '02:18',
-    posterImage: realWatchlistToll,
+      'See multiple camera views, number-plate reading, alert checking and team assignment in one place.',
     camFrames: [
-      { label: 'CAM_01 • CABIN OCR', img: realSeatbeltMobile },
-      { label: 'CAM_02 • TOLL ANPR', img: realWatchlistToll },
-      { label: 'CAM_03 • RLVD RADAR', img: realRedLightIntersection },
-      { label: 'CAD • LIVE DISPATCH', img: cadLiveMap },
+      { label: 'Road camera', img: realSeatbeltMobile },
+      { label: 'Toll camera', img: realWatchlistToll },
+      { label: 'Signal camera', img: realRedLightIntersection },
+      { label: 'Live map', img: cadLiveMap },
     ],
     previewKind: 'cctv-wall',
-    driveId: '11PI081yH_42nwkDgHQx0y5Vt5FPpiuob',
     driveUrl: 'https://drive.google.com/file/d/11PI081yH_42nwkDgHQx0y5Vt5FPpiuob/view?usp=drivesdk',
-    previewUrl: 'https://drive.google.com/file/d/11PI081yH_42nwkDgHQx0y5Vt5FPpiuob/preview',
+    src: cameraWallVideo,
   },
 ]

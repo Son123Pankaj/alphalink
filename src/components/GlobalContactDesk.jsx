@@ -22,16 +22,16 @@ function WhatsAppIcon({ className = 'h-4 w-4' }) {
 const CONTACT_CHANNELS = [
   {
     id: 'india-call',
-    label: 'Call Us (India Main)',
+    label: 'Call Us (India)',
     value: '+91 85600 00600',
     href: 'tel:+918560000600',
-    iconBg: 'bg-sky-600',
+    iconBg: 'bg-[#e96516]',
     icon: 'phone',
     external: false,
   },
   {
     id: 'india-whatsapp',
-    label: 'WhatsApp (India Main)',
+    label: 'WhatsApp (India)',
     value: '+91 85600 00600',
     href: 'https://wa.me/918560000600',
     iconBg: 'bg-green-600',
@@ -40,10 +40,10 @@ const CONTACT_CHANNELS = [
   },
   {
     id: 'ai-bot',
-    label: 'Chat with AI Bot',
+    label: 'Chat with AI Assistant',
     value: '+91 92160 24667',
     href: 'https://wa.me/919216024667',
-    iconBg: 'bg-indigo-500',
+    iconBg: 'bg-[#5f3a15]',
     icon: 'bot',
     external: true,
   },
@@ -58,10 +58,10 @@ const CONTACT_CHANNELS = [
   },
   {
     id: 'us-call',
-    label: 'US Enquiry (Direct Call)',
-    value: '+1 408 426 2726 · Voice Call Only',
+    label: 'US Enquiry',
+    value: '+1 408 426 2726 (voice only)',
     href: 'tel:+14084262726',
-    iconBg: 'bg-blue-600',
+    iconBg: 'bg-[#c95508]',
     icon: 'globe',
     external: false,
     featured: true,
@@ -107,20 +107,20 @@ export default function GlobalContactDesk() {
   }
 
   return (
-    <div className="fixed right-3 bottom-4 z-40 flex flex-col items-end gap-3 md:top-1/2 md:right-4 md:bottom-auto md:-translate-y-1/2 md:flex-row md:items-center lg:right-5">
+    <div className="fixed right-3 bottom-4 z-40 flex flex-col items-end gap-3 min-[1366px]:top-1/2 min-[1366px]:right-3 min-[1366px]:bottom-auto min-[1366px]:-translate-y-1/2 min-[1366px]:flex-row min-[1366px]:items-center">
       {open && (
         <aside
           id="global-contact-desk"
-          aria-label="Global Contact Desk"
-          className="max-h-[78vh] w-[calc(100vw-1.5rem)] max-w-[340px] overflow-y-auto rounded-3xl border border-[var(--accent-border)] bg-[var(--card2)] p-4 text-[var(--text)] shadow-2xl sm:p-5 md:max-h-[88vh]"
+          aria-label="Contact options"
+          className="max-h-[78vh] w-[calc(100vw-1.5rem)] max-w-[340px] overflow-y-auto rounded-xl border border-[var(--line)] bg-[var(--card2)] p-4 text-[var(--text)] shadow-2xl sm:p-5 min-[1366px]:max-h-[88vh]"
         >
           <div className="flex items-center justify-between gap-3 pb-3">
-            <h2 className="text-base font-bold text-[var(--text)]">Global Contact Desk</h2>
+            <h2 className="text-base font-bold text-[var(--text)]">Contact Us</h2>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg)] text-[var(--muted)] transition hover:border-[var(--accent-border)] hover:text-[var(--gold)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]"
-              aria-label="Close Global Contact Desk"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg)] text-[var(--muted)] transition hover:border-[var(--accent-border)] hover:text-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              aria-label="Close contact options"
             >
               <X className="h-4 w-4" />
             </button>
@@ -133,9 +133,9 @@ export default function GlobalContactDesk() {
                 href={item.href}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
-                className={`flex items-center gap-3 rounded-2xl border px-3.5 py-2.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] ${
+                className={`flex items-center gap-3 rounded-lg border px-3.5 py-2.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                   item.featured
-                    ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] hover:border-[var(--gold)]'
+                    ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] hover:border-[var(--accent)]'
                     : 'border-[var(--line)] bg-[var(--bg)] hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)]'
                 }`}
               >
@@ -154,17 +154,17 @@ export default function GlobalContactDesk() {
             ))}
           </div>
 
-          <div className="mt-3 flex items-center justify-between gap-2 rounded-2xl border border-[var(--line)] bg-[var(--bg)] px-3.5 py-3">
+          <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3.5 py-3">
             <div className="min-w-0">
-              <p className="text-[10px] font-bold tracking-wider text-[var(--gold)] uppercase">
+              <p className="text-xs font-semibold text-[var(--accent)]">
                 Email Sales
               </p>
-              <p className="truncate text-sm font-bold text-[var(--text)]">leads[at]avyukta.in</p>
+              <p className="truncate text-sm font-bold text-[var(--text)]">leads@avyukta.in</p>
             </div>
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--card2)] px-3.5 py-1.5 text-xs font-semibold text-[var(--gold)] transition hover:bg-[var(--accent-soft)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--card2)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:bg-[var(--accent-soft)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               {copied ? (
                 <>
@@ -179,23 +179,23 @@ export default function GlobalContactDesk() {
         </aside>
       )}
 
-      {/* Mobile compact FAB so content on 375px screens is never covered */}
+      {/* Compact button for phones, tablets and small laptops */}
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-controls="global-contact-desk"
-        aria-label={open ? 'Close Global Contact Desk' : 'Open Global Contact Desk'}
-        className="theme-btn-primary inline-flex h-12 items-center gap-2 rounded-full px-4 text-xs font-semibold shadow-xl transition md:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-2"
+        aria-label={open ? 'Close contact options' : 'Contact Us: open contact options'}
+        className="theme-btn-primary inline-flex h-12 items-center gap-2 rounded-full px-4 text-sm font-semibold shadow-lg transition min-[1366px]:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
       >
         {open ? <X className="h-4 w-4" /> : <MessageSquare className="h-4 w-4" />}
-        <span>{open ? 'Close' : 'Contact Desk'}</span>
+        <span>{open ? 'Close' : 'Contact Us'}</span>
       </button>
 
-      {/* Tablet/Desktop vertically centered floating channel dock */}
+      {/* Wide screens: vertically centered channel dock */}
       <div
         aria-label="Quick contact channels"
-        className="hidden flex-col items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--card2)]/95 p-1.5 shadow-xl backdrop-blur-xs md:flex"
+        className="hidden flex-col items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--card2)] p-1.5 shadow-lg min-[1366px]:flex"
       >
         {CONTACT_CHANNELS.map((item) => (
           <a
@@ -205,7 +205,7 @@ export default function GlobalContactDesk() {
             rel={item.external ? 'noopener noreferrer' : undefined}
             title={`${item.label}: ${item.value}`}
             aria-label={`${item.label}: ${item.value}`}
-            className={`flex h-10 w-10 items-center justify-center rounded-full ${item.iconBg} shadow-xs transition hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-2`}
+            className={`flex h-10 w-10 items-center justify-center rounded-full ${item.iconBg} shadow-xs transition hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2`}
           >
             <ChannelIcon type={item.icon} />
           </a>
@@ -216,9 +216,9 @@ export default function GlobalContactDesk() {
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-controls="global-contact-desk"
-          aria-label={open ? 'Hide Global Contact Desk' : 'Open Global Contact Desk'}
-          title="Global Contact Desk"
-          className={`flex h-10 w-10 items-center justify-center rounded-full border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-2 ${
+          aria-label={open ? 'Hide contact options' : 'Contact Us: open contact options'}
+          title="Contact options"
+          className={`flex h-10 w-10 items-center justify-center rounded-full border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 ${
             open
               ? 'theme-btn-primary border-transparent'
               : 'border-[var(--accent-border)] bg-[var(--bg)] text-[var(--text)] hover:bg-[var(--accent-soft)]'

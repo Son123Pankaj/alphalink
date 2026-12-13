@@ -1,9 +1,9 @@
 import { Maximize2 } from 'lucide-react'
 
 /**
- * Renders a verified product screenshot inside a balanced container without
- * stretching or distorting its aspect ratio. Mobile screenshots render inside
- * a clean phone bezel and can optionally use a taller portrait stage.
+ * Renders a product screenshot inside a balanced container without stretching
+ * it. `frame` is one of: landscape, modal, mobile (phone bezel) or photo
+ * (fills the frame). `tall` shows the screenshot larger and uncropped.
  */
 export default function ScreenshotFrame({
   src,
@@ -14,53 +14,35 @@ export default function ScreenshotFrame({
   title,
   caption,
 }) {
-  const isMobile = frame === 'mobile'
-  const isModal = frame === 'modal'
+  const isPortrait = frame === 'mobile' || frame === 'modal'
+  const size = tall ? (isPortrait ? 'h-[360px] sm:h-[400px]' : '') : 'aspect-[16/10]'
+  const surface = isPortrait ? 'bg-[var(--bg2)]' : 'bg-[#171716]'
 
-  const containerAspect = tall
-    ? isMobile
-      ? 'h-[300px] sm:h-[350px]'
-      : 'aspect-[16/10]'
-    : 'aspect-[16/10]'
-
-  const containerSurface = isMobile || isModal
-    ? 'bg-[var(--bg)]'
-    : 'bg-[#0b0d14]'
+  const image = {
+    mobile:
+      'h-full w-auto max-w-full rounded-2xl border-[3px] border-neutral-700 bg-white object-contain',
+    modal: 'max-h-full max-w-full rounded-md object-contain shadow-lg',
+    photo: 'h-full w-full object-cover',
+    // Cards crop wide screenshots to a readable size; `tall` shows them whole.
+    landscape: tall ? 'h-auto w-full' : 'h-full w-full object-cover object-left-top',
+  }[frame]
 
   return (
     <button
       type="button"
       onClick={() => onZoom?.({ src, alt, title, caption })}
-      className={`group relative block w-full overflow-hidden rounded-xl border border-[var(--line)] ${containerSurface} ${containerAspect} text-left transition hover:border-[var(--gold)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]`}
-      aria-label={`Inspect ${title || alt}`}
+      className={`group relative flex w-full items-center justify-center overflow-hidden rounded-lg border border-[var(--line)] ${surface} ${size} ${
+        isPortrait ? 'p-3' : ''
+      } transition hover:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`}
+      aria-label={`Enlarge image: ${title || alt}`}
     >
-      <div className={`flex h-full w-full items-center justify-center ${isMobile ? 'p-3' : 'p-2'}`}>
-        {isMobile ? (
-          <div className="flex h-full items-center justify-center overflow-hidden rounded-[18px] border-2 border-slate-700/80 bg-white shadow-lg transition-transform duration-300 group-hover:scale-[1.02]">
-            <img
-              loading="lazy"
-              decoding="async"
-              src={src}
-              alt={alt}
-              className="h-full w-auto max-w-full object-contain"
-            />
-          </div>
-        ) : (
-          <img
-            loading="lazy"
-            decoding="async"
-            src={src}
-            alt={alt}
-            className={`max-h-full max-w-full rounded-md object-contain transition-transform duration-300 group-hover:scale-[1.02] ${
-              isModal ? 'shadow-xl' : ''
-            }`}
-          />
-        )}
-      </div>
+      <img loading="lazy" decoding="async" src={src} alt={alt} className={image} />
 
-      <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md border border-[var(--accent-border)] bg-[#0b0d14]/90 px-2 py-1 text-[11px] font-medium text-[#f5efe4] opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-        <Maximize2 className="h-3 w-3 text-[#e9cc93]" />
-        Preview
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-2 bottom-2 inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#171716]/85 text-white transition group-hover:bg-[#e96516]"
+      >
+        <Maximize2 className="h-4 w-4" />
       </span>
     </button>
   )

@@ -1,54 +1,32 @@
-import { HelpCircle } from 'lucide-react'
 
-/**
- * Plain-language answers to the questions buyers ask most often. Every answer
- * restates capabilities already described elsewhere on this page, so keep it in
- * sync with src/data/siteContent.js when the product description changes.
- */
+import { useState } from 'react'
+import { HelpCircle, ChevronDown } from 'lucide-react'
+
 const linkClass =
-  'font-semibold text-[var(--gold)] underline decoration-[var(--accent-border)] underline-offset-2 hover:decoration-[var(--gold)]'
+  'font-semibold text-[var(--accent)] underline decoration-[var(--accent-border)] underline-offset-2 hover:decoration-[var(--accent)]'
 
 const FAQS = [
   {
-    q: 'What is Avyukta 911 Command Center?',
+    q: 'What is a 911 Emergency Command Center?',
     a: (
       <>
-        Avyukta 911 Command Center is a public safety platform from Avyukta Intellicall. It brings
-        together a web-based Computer-Aided Dispatch (CAD) console for 911 operators, citizen SOS
-        and response-partner apps for Android and iOS, AI video analytics on IP/RTSP CCTV cameras,
-        ANPR-based e-challan workflows, and indoor AI HRMS monitoring. See the{' '}
+        It is the place where a city receives emergency calls, decides what help is needed and
+        coordinates the response. Avyukta 911 Command Center is the software behind it: one system
+        for 911 calls, app reports, incident details, response teams and records. The{' '}
         <a href="#overview" className={linkClass}>
-          platform overview
+          overview
         </a>{' '}
-        for how the pieces fit together.
+        explains it in more detail.
       </>
     ),
   },
   {
-    q: 'Who is the platform designed for?',
+    q: 'How does emergency dispatch management work?',
     a: (
       <>
-        City and municipal 911 centers, traffic and police enforcement teams, disaster and early
-        warning operations, and multi-agency responders such as police, fire, hospital/EMS, rescue
-        and security units. The indoor AI HRMS module is aimed at offices and factories that need
-        attendance, occupancy and production-line monitoring. Typical scenarios are listed under{' '}
-        <a href="#use-cases" className={linkClass}>
-          use cases
-        </a>
-        .
-      </>
-    ),
-  },
-  {
-    q: 'How does a citizen emergency move through the system?',
-    a: (
-      <>
-        A citizen taps the one-tap SOS button or picks an incident category in the mobile app. The
-        app attaches GPS coordinates and optional photos or video. The call connects over encrypted
-        WebRTC with GSM fallback, or an operator logs it as a voice call ticket. Operators review
-        the incident on the live CAD map with AI call summaries, dispatch a verified police, fire,
-        hospital or rescue terminal, and every step is kept in an audit trail. The full sequence is
-        shown in{' '}
+        A call or app report reaches the command center with the caller’s location. An operator
+        reviews the details, assigns the police, fire, medical or rescue team, and follows the
+        status until the incident is closed. See the six steps in{' '}
         <a href="#how-it-works" className={linkClass}>
           How It Works
         </a>
@@ -57,78 +35,139 @@ const FAQS = [
     ),
   },
   {
-    q: 'How does the ANPR e-challan workflow work?',
+    q: 'How does the system help emergency operators?',
     a: (
       <>
-        Edge AI on traffic cameras flags violations such as overspeeding, red-light jumping,
-        missing seatbelts or helmets, and phone use, and reads the number plate. Vehicle and owner
-        details are looked up through Vahan and Sarathi records. An operator reviews the evidence
-        and maps it to the relevant Motor Vehicles Act section before an e-challan is issued, so AI
-        alerts stay advisory. Notices go out by SMS, WhatsApp and voice call, with UPI and portal
-        payment. The six stages are detailed in the{' '}
+        Operators see the location, photos, caller details and an AI-written call summary in one
+        record, instead of collecting them from separate tools. They can link repeat reports, call
+        the citizen back and see which teams are available.
+      </>
+    ),
+  },
+  {
+    q: 'Can police, fire and ambulance teams coordinate through one platform?',
+    a: (
+      <>
+        Yes. Police, fire, hospital, rescue and security teams receive their assigned emergencies in
+        a mobile app and work from the same incident record. See{' '}
+        <a href="#feature-dispatch" className={linkClass}>
+          dispatch and response
+        </a>
+        .
+      </>
+    ),
+  },
+  {
+    q: 'How does incident tracking work?',
+    a: (
+      <>
+        Each emergency gets one record. It shows when the incident was reported, which teams were
+        assigned, each status change and the resolution notes. Managers can filter past incidents
+        and export reports as CSV or PDF.
+      </>
+    ),
+  },
+  {
+    q: 'Are response teams sent automatically?',
+    a: (
+      <>
+        No. An operator reviews each incident and decides which team to assign. AI call summaries
+        and camera alerts give the operator extra information, but a person makes the decision.
+      </>
+    ),
+  },
+  {
+    q: 'How can a city manage emergency incidents more efficiently?',
+    a: (
+      <>
+        It helps to keep every report, team and status update in one shared system, so departments
+        do not repeat calls or work from different information. The same records also show which
+        emergencies are most common, which helps with planning.
+      </>
+    ),
+  },
+  {
+    q: 'What role does AI camera monitoring play?',
+    a: (
+      <>
+        Connected cameras can flag possible fire, smoke, weapons, intrusion or crowding for an
+        operator to check. The AI points out what to look at and a person decides what to do. It
+        works with existing IP cameras that support the common RTSP or ONVIF standards. Read about{' '}
+        <a href="#solution-cameras" className={linkClass}>
+          AI camera monitoring
+        </a>
+        .
+      </>
+    ),
+  },
+  {
+    q: 'Can the platform support smart city operations?',
+    a: (
+      <>
+        Yes. Alongside emergency dispatch, Avyukta offers camera monitoring, crowd counting and
+        traffic enforcement with e-challan. The right setup depends on the city’s existing cameras
+        and systems, so we review this during the demo. See{' '}
         <a href="#ai-vision" className={linkClass}>
-          AI Vision &amp; E-Challan suite
+          smart city monitoring
         </a>
         .
       </>
     ),
   },
   {
-    q: 'Can it use our existing CCTV cameras?',
+    q: 'How does the e-challan solution work?',
     a: (
       <>
-        Yes. The vision pipeline ingests RTSP/ONVIF streams from IP CCTV and ANPR cameras, runs
-        inference on NVIDIA Jetson edge nodes, and feeds a central GPU server and the command
-        wall. Detection scenarios include fire and smoke, weapons, crowd density, littering, and
-        stolen-vehicle watchlist matches.
-      </>
-    ),
-  },
-  {
-    q: 'Does emergency reporting work without mobile internet?',
-    a: (
-      <>
-        Yes. When data connectivity is weak the citizen app can fall back to a cellular GSM call,
-        and operators can log an offline voice call ticket in the CAD console using landmark search
-        and a draggable map pin to record the exact location.
-      </>
-    ),
-  },
-  {
-    q: 'Which devices and platforms are supported?',
-    a: (
-      <>
-        The citizen SOS app and the response partner terminal are available for Android and iOS.
-        The operator CAD console and the Super Admin operations console run in a web browser. The
-        role of each app is described in the{' '}
-        <a href="#ecosystem" className={linkClass}>
-          ecosystem section
+        Road cameras flag a possible violation and read the number plate. Vehicle details are found
+        through Vahan and Sarathi. An operator checks the evidence before an e-challan is issued,
+        and the owner is notified by SMS, WhatsApp or voice call. See{' '}
+        <a href="#solution-traffic" className={linkClass}>
+          Smart Traffic &amp; E-Challan
         </a>
         .
       </>
     ),
   },
   {
-    q: 'How is emergency data secured and audited?',
+    q: 'Does it work without mobile internet?',
     a: (
       <>
-        Access is separated by role: Super Admins, badge-verified desk operators, OTP-verified
-        citizens and approved response departments each have their own portal. Critical actions
-        are logged with the operator badge ID, timestamp and client IP, voice audio is encrypted in
-        transit, and recorded calls, CCTV clips and uploaded media are SHA-256 hashed. Read more
-        under{' '}
+        Yes. The citizen can make a normal mobile call instead. The operator records the call as a
+        ticket and marks the location on the map.
+      </>
+    ),
+  },
+  {
+    q: 'Which devices are supported?',
+    a: (
+      <>
+        The citizen and response team apps work on Android and iOS. The operator and management
+        consoles open in a web browser. See the screens in the{' '}
+        <a href="#showcase" className={linkClass}>
+          product tour
+        </a>
+        .
+      </>
+    ),
+  },
+  {
+    q: 'How is emergency information protected?',
+    a: (
+      <>
+        Each type of user has a separate sign-in. Important actions are recorded with the operator
+        ID and time, and in-app calls are encrypted in transit. Read more under{' '}
         <a href="#security" className={linkClass}>
-          security and audit controls
+          security
         </a>
         .
       </>
     ),
   },
   {
-    q: 'How can we see a demo?',
+    q: 'How can an organization request a demo?',
     a: (
       <>
-        Use the{' '}
+        Fill in the{' '}
         <a href="#demo" className={linkClass}>
           demo request form
         </a>
@@ -136,9 +175,9 @@ const FAQS = [
         <a href="tel:+918560000600" className={linkClass}>
           +91 85600 00600
         </a>
-        , or watch the recorded{' '}
+        , or watch the{' '}
         <a href="#demos" className={linkClass}>
-          video walkthroughs
+          video demos
         </a>
         . Avyukta Intellicall is based in Jaipur, Rajasthan, India.
       </>
@@ -147,43 +186,167 @@ const FAQS = [
 ]
 
 export default function FaqSection() {
+  const [activeIndex, setActiveIndex] = useState(null)
+
+  const toggleFaq = (index) => {
+    setActiveIndex((previousIndex) =>
+      previousIndex === index ? null : index
+    )
+  }
+
   return (
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="section-anchor border-t border-[var(--line)] bg-[var(--bg)] py-16 sm:py-20"
+      className="section-anchor bg-[var(--bg)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        {/* Section Heading */}
         <div className="max-w-2xl">
-          <p className="text-xs font-bold tracking-wider text-[var(--gold)] uppercase">FAQ</p>
+          <p className="text-sm font-semibold text-[var(--accent)]">
+            FAQ
+          </p>
+
           <h2
             id="faq-heading"
-            className="mt-2 text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl"
+            className="mt-2 text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl lg:text-[34px] lg:leading-tight"
           >
             Frequently Asked Questions
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-            Short answers about what the Avyukta 911 Command Center does, who it is for, and how
-            its dispatch, AI vision and e-challan workflows work.
+
+          <p className="mt-3 text-base leading-relaxed text-[var(--muted)]">
+            Short answers about emergency dispatch, incident tracking, AI monitoring and demos.
           </p>
         </div>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {FAQS.map((item) => (
-            <article
-              key={item.q}
-              className="rounded-2xl border border-[var(--line)] bg-[var(--card2)] p-5 shadow-xs"
-            >
-              <h3 className="flex items-start gap-2.5 text-base font-semibold text-[var(--text)]">
-                <HelpCircle
-                  aria-hidden="true"
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--gold)]"
-                />
-                <span>{item.q}</span>
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{item.a}</p>
-            </article>
-          ))}
+        {/* Responsive FAQ Grid */}
+        <div className="mt-8 grid grid-cols-1 items-start gap-3 sm:gap-4 md:grid-cols-2">
+
+          {FAQS.map((item, index) => {
+            const isOpen = activeIndex === index
+
+            return (
+              <article
+                key={item.q}
+                className={`
+                  min-w-0 overflow-hidden rounded-xl border
+                  bg-[var(--card2)]
+                  transition-colors duration-200
+                  ${
+                    isOpen
+                      ? 'border-[var(--accent)]'
+                      : 'border-[var(--line)]'
+                  }
+                `}
+              >
+
+                {/* Question and Arrow Button */}
+                <h3>
+                  <button
+                    id={`faq-button-${index}`}
+                    type="button"
+                    onClick={() => toggleFaq(index)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-answer-${index}`}
+                    className="
+                      group flex min-h-[76px] w-full
+                      cursor-pointer items-center
+                      justify-between gap-3
+                      px-4 py-4 text-left
+                      sm:px-5
+                      focus-visible:outline-none
+                      focus-visible:ring-2
+                      focus-visible:ring-inset
+                      focus-visible:ring-[var(--accent)]
+                    "
+                  >
+
+                    {/* Question Icon and Text */}
+                    <span className="flex min-w-0 flex-1 items-center gap-3">
+
+                      <HelpCircle
+                        aria-hidden="true"
+                        className="h-5 w-5 shrink-0 text-[var(--accent)]"
+                      />
+
+                      <span
+                        className={`
+                          min-w-0 break-words
+                          text-base font-semibold
+                          leading-snug
+                          transition-colors duration-200
+                          ${
+                            isOpen
+                              ? 'text-[var(--accent)]'
+                              : 'text-[var(--text)]'
+                          }
+                        `}
+                      >
+                        {item.q}
+                      </span>
+
+                    </span>
+
+                    {/* Expand / Collapse Arrow */}
+                    <span
+                      className={`
+                        flex h-8 w-8 shrink-0
+                        items-center justify-center
+                        rounded-full border
+                        transition-colors duration-200
+                        sm:h-9 sm:w-9
+                        ${
+                          isOpen
+                            ? 'border-[var(--brand)] bg-[var(--brand)] text-white'
+                            : 'border-[var(--line)] text-[var(--accent)] group-hover:border-[var(--accent)]'
+                        }
+                      `}
+                    >
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`
+                          h-4 w-4
+                          transition-transform duration-300
+                          motion-reduce:transition-none
+                          ${
+                            isOpen
+                              ? 'rotate-180'
+                              : 'rotate-0'
+                          }
+                        `}
+                      />
+                    </span>
+
+                  </button>
+                </h3>
+
+                {/* Expandable Answer */}
+                <div
+                  id={`faq-answer-${index}`}
+                  role="region"
+                  aria-labelledby={`faq-button-${index}`}
+                  hidden={!isOpen}
+                >
+                  <div className="mx-4 border-t border-[var(--line)] sm:mx-5">
+
+                    <p
+                      className="
+                        break-words py-4
+                        text-base leading-relaxed
+                        text-[var(--muted)]
+                      "
+                    >
+                      {item.a}
+                    </p>
+
+                  </div>
+                </div>
+
+              </article>
+            )
+          })}
+
         </div>
       </div>
     </section>
