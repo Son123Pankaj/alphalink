@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Menu, X, Sun, Moon, Phone } from 'lucide-react'
 import { NAV_LINKS } from '../data/siteContent'
 import avyuktaLogoLight from '../assets/avyukta-logo-light.png'
@@ -6,6 +6,7 @@ import avyuktaLogoDark from '../assets/avyukta-logo-dark.png'
 
 export default function Navbar({ theme, onToggleTheme }) {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const menuButton = useRef(null)
   const [scrolled, setScrolled] = useState(false)
   const [activeHref, setActiveHref] = useState(NAV_LINKS[0].href)
 
@@ -36,6 +37,25 @@ export default function Navbar({ theme, onToggleTheme }) {
   }, [])
 
   const closeMenu = () => setMobileOpen(false)
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    const onResize = () => {
+      if (desktop.matches) setMobileOpen(false)
+    }
+    const onKeyDown = (event) => {
+      if (event.key !== 'Escape') return
+      setMobileOpen(false)
+      menuButton.current?.focus({ preventScroll: true })
+    }
+    desktop.addEventListener('change', onResize)
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      desktop.removeEventListener('change', onResize)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [mobileOpen])
 
   const handleLinkClick = (href) => {
     setActiveHref(href)
@@ -121,6 +141,7 @@ export default function Navbar({ theme, onToggleTheme }) {
 
           <button
             type="button"
+            ref={menuButton}
             onClick={() => setMobileOpen((prev) => !prev)}
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--card2)] text-[var(--text)] transition hover:border-[var(--accent-border)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] lg:hidden"
             aria-expanded={mobileOpen}
@@ -135,7 +156,7 @@ export default function Navbar({ theme, onToggleTheme }) {
       {mobileOpen && (
         <div
           id="mobile-nav"
-          className="border-t border-[var(--line)] bg-[var(--card2)] px-4 py-4 shadow-md lg:hidden"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem-1px)] overflow-y-auto overscroll-contain border-t border-[var(--line)] bg-[var(--card2)] px-4 py-4 shadow-md lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {

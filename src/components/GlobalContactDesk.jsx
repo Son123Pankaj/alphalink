@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Phone, Bot, Globe, MoreHorizontal, X, Check, MessageSquare } from 'lucide-react'
 
 function WhatsAppIcon({ className = 'h-4 w-4' }) {
@@ -78,11 +78,24 @@ function ChannelIcon({ type }) {
 export default function GlobalContactDesk() {
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const triggerRef = useRef(null)
+  const panelCloseRef = useRef(null)
+
+  const closePanel = () => {
+    setOpen(false)
+    triggerRef.current?.focus({ preventScroll: true })
+  }
+
+  const togglePanel = (event) => {
+    triggerRef.current = event.currentTarget
+    setOpen((previous) => !previous)
+  }
 
   useEffect(() => {
     if (!open) return
+    panelCloseRef.current?.focus({ preventScroll: true })
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key === 'Escape') closePanel()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
@@ -112,13 +125,14 @@ export default function GlobalContactDesk() {
         <aside
           id="global-contact-desk"
           aria-label="Contact options"
-          className="absolute right-0 bottom-full mb-3 max-h-[calc(100dvh-5rem)] w-[calc(100vw-1.5rem)] max-w-[340px] overflow-y-auto rounded-xl border border-[var(--line)] bg-[var(--card2)] p-4 text-[var(--text)] shadow-2xl sm:p-5 min-[1366px]:static min-[1366px]:mb-0 min-[1366px]:max-h-[88vh]"
+          className="absolute right-0 bottom-full mb-3 max-h-[calc(100dvh-9rem)] w-[calc(100vw-1.5rem)] max-w-[340px] overflow-y-auto rounded-xl border border-[var(--line)] bg-[var(--card2)] p-4 text-[var(--text)] shadow-2xl sm:p-5 min-[1366px]:static min-[1366px]:mb-0 min-[1366px]:max-h-[88vh]"
         >
           <div className="flex items-center justify-between gap-3 pb-3">
             <h2 className="text-base font-bold text-[var(--text)]">Contact Us</h2>
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              ref={panelCloseRef}
+              onClick={closePanel}
               className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg)] text-[var(--muted)] transition hover:border-[var(--accent-border)] hover:text-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               aria-label="Close contact options"
             >
@@ -182,7 +196,7 @@ export default function GlobalContactDesk() {
       {/* Compact button for phones, tablets and small laptops */}
       <button
         type="button"
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={togglePanel}
         aria-expanded={open}
         aria-controls="global-contact-desk"
         aria-label={open ? 'Close contact options' : 'Contact Us: open contact options'}
@@ -213,7 +227,7 @@ export default function GlobalContactDesk() {
 
         <button
           type="button"
-          onClick={() => setOpen((prev) => !prev)}
+          onClick={togglePanel}
           aria-expanded={open}
           aria-controls="global-contact-desk"
           aria-label={open ? 'Hide contact options' : 'Contact Us: open contact options'}
