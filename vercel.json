@@ -1,0 +1,4 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "SITE_URL=https://alphalink-livid.vercel.app npm run build"
+}
