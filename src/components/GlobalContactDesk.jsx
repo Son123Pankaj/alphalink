@@ -107,12 +107,12 @@ export default function GlobalContactDesk() {
   }
 
   return (
-    <div className="fixed right-3 bottom-4 z-40 flex flex-col items-end gap-3 min-[1366px]:top-1/2 min-[1366px]:right-3 min-[1366px]:bottom-auto min-[1366px]:-translate-y-1/2 min-[1366px]:flex-row min-[1366px]:items-center">
+    <div className="sticky bottom-4 z-30 mr-3 ml-auto flex w-fit flex-col items-end gap-3 min-[1366px]:fixed min-[1366px]:top-1/2 min-[1366px]:right-3 min-[1366px]:bottom-auto min-[1366px]:mr-0 min-[1366px]:-translate-y-1/2 min-[1366px]:flex-row min-[1366px]:items-center">
       {open && (
         <aside
           id="global-contact-desk"
           aria-label="Contact options"
-          className="max-h-[78vh] w-[calc(100vw-1.5rem)] max-w-[340px] overflow-y-auto rounded-xl border border-[var(--line)] bg-[var(--card2)] p-4 text-[var(--text)] shadow-2xl sm:p-5 min-[1366px]:max-h-[88vh]"
+          className="absolute right-0 bottom-full mb-3 max-h-[calc(100dvh-5rem)] w-[calc(100vw-1.5rem)] max-w-[340px] overflow-y-auto rounded-xl border border-[var(--line)] bg-[var(--card2)] p-4 text-[var(--text)] shadow-2xl sm:p-5 min-[1366px]:static min-[1366px]:mb-0 min-[1366px]:max-h-[88vh]"
         >
           <div className="flex items-center justify-between gap-3 pb-3">
             <h2 className="text-base font-bold text-[var(--text)]">Contact Us</h2>
@@ -159,7 +159,7 @@ export default function GlobalContactDesk() {
               <p className="text-xs font-semibold text-[var(--accent)]">
                 Email Sales
               </p>
-              <p className="truncate text-sm font-bold text-[var(--text)]">leads@avyukta.in</p>
+              <a href="mailto:leads@avyukta.in" className="block truncate text-sm font-bold text-[var(--text)] hover:underline">leads@avyukta.in</a>
             </div>
             <button
               type="button"

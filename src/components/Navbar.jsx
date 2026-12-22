@@ -84,7 +84,6 @@ export default function Navbar({ theme, onToggleTheme }) {
               </a>
             )
           })}
-          {/* Opens the contact form pop-up */}
           <a
             href="#demo"
             className="whitespace-nowrap rounded-lg px-1.5 py-2 text-[14px] font-medium text-[var(--muted)] transition hover:bg-[var(--bg2)] hover:text-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] xl:px-2 xl:text-sm"

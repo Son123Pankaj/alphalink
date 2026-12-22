@@ -130,7 +130,7 @@ export default function Footer({ theme }) {
           <Panel>
             <LinkColumn title="References" links={REFERENCE_LINKS} split />
 
-            <div>
+            <div id="demo" tabIndex={-1} className="section-anchor">
               <ColumnTitle>Contact Us</ColumnTitle>
               <ul className="mt-5 space-y-4 text-sm">
                 <li>
@@ -186,10 +186,12 @@ export default function Footer({ theme }) {
               </ul>
 
               <a
-                href="#demo"
+                href="https://wa.me/918560000600"
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`theme-btn-primary mt-6 inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition ${FOCUS}`}
               >
-                Request a Demo
+                WhatsApp Sales
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

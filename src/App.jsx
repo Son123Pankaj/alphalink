@@ -8,7 +8,6 @@ import HowItWorks from './components/HowItWorks'
 import SoftwareShowcase from './components/SoftwareShowcase'
 import VideoDemosSection from './components/VideoDemosSection'
 import SecurityReliability from './components/SecurityReliability'
-import DemoRequestModal from './components/DemoRequestModal'
 import Footer from './components/Footer'
 import LightboxModal from './components/LightboxModal'
 import GlobalContactDesk from './components/GlobalContactDesk'
@@ -65,10 +64,9 @@ export default function App() {
         <SecurityReliability onZoom={setZoomItem} />
         <VisionAndChallanSection onZoom={setZoomItem} />
         <FaqSection />
+        <GlobalContactDesk />
       </main>
       <Footer theme={theme} />
-      <GlobalContactDesk />
-      <DemoRequestModal theme={theme} />
       <LightboxModal item={zoomItem} onClose={() => setZoomItem(null)} />
     </div>
   )

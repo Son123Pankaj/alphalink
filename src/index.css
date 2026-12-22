@@ -96,20 +96,6 @@
   scroll-margin-top: 5rem;
 }
 
-/* Browser autofill sets its own background and text colour, which also made the
-   country list white on white. Keep the form's own colours instead. */
-#demo :is(input, select):autofill {
-  -webkit-text-fill-color: var(--text);
-  caret-color: var(--text);
-  box-shadow: 0 0 0 100px var(--card2) inset;
-}
-
-#demo option {
-  background-color: var(--card2);
-  color: var(--text);
-  -webkit-text-fill-color: var(--text);
-}
-
 .theme-btn-primary {
   background: linear-gradient(to right, var(--brand), var(--brand-dark));
   color: var(--on-accent);

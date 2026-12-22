@@ -4,7 +4,7 @@
 // an empty <div id="root">. Crawlers and SEO tools that do not run JavaScript saw
 // no headings, text or links. This script:
 //   1. renders the app to HTML and puts it inside #root (the browser then hydrates it),
-//   2. adds the canonical URL, og:url, absolute image URLs and JSON-LD,
+//   2. adds the canonical URL, og:url and JSON-LD,
 //   3. writes robots.txt, sitemap.xml, llms.txt and llms-full.txt into dist/.
 //
 // The production origin comes from seo.config.json ("siteUrl") or the SITE_URL
@@ -14,26 +14,12 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { siteUrl } from './site-url.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = path.join(root, 'dist')
 const ssrDir = path.join(root, 'dist-ssr')
 
-const config = JSON.parse(fs.readFileSync(path.join(root, 'seo.config.json'), 'utf8'))
-const siteUrl = String(process.env.SITE_URL ?? config.siteUrl ?? '')
-  .trim()
-  .replace(/\/+$/, '')
-
-if (/^https?:\/\/(localhost|127\.|0\.0\.0\.0|\[::1\])/i.test(siteUrl)) {
-  throw new Error(
-    `siteUrl "${siteUrl}" is a local development address. Search engines cannot reach it, so it must not be used as the canonical URL. Use the public https:// domain the site will be served from.`,
-  )
-}
-if (siteUrl && !/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(siteUrl)) {
-  throw new Error(
-    `siteUrl must be an https origin with no path, e.g. https://example.com (got "${siteUrl}")`,
-  )
-}
 const abs = (p) => (siteUrl ? `${siteUrl}${p}` : p)
 const homeUrl = abs('/')
 
@@ -168,7 +154,6 @@ if (siteUrl) {
     `    <link rel="canonical" href="${homeUrl}" />\n` +
     `    <meta property="og:url" content="${homeUrl}" />\n` +
     headTags
-  html = html.replaceAll('content="/og-image.png"', `content="${abs('/og-image.png')}"`)
 }
 html = html.replace('</head>', `${headTags}  </head>`)
 fs.writeFileSync(templatePath, html)
@@ -213,7 +198,7 @@ const sections = [
   ['Security', '#security', 'Role-based access, activity records, encryption and app permissions'],
   ['Additional solutions', '#ai-vision', 'AI camera monitoring, smart traffic and e-challan, workplace and factory HRMS'],
   ['FAQ', '#faq', 'Short answers about the platform'],
-  ['Request a demo', '#demo', 'Opens the contact form; the request is sent through WhatsApp to +91 85600 00600'],
+  ['Request a demo', '#demo', 'Contact sales by email, phone or WhatsApp'],
 ]
 
 const intro = `# Avyukta 911 Command Center

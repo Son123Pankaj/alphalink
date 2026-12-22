@@ -167,9 +167,9 @@ const FAQS = [
     q: 'How can an organization request a demo?',
     a: (
       <>
-        Fill in the{' '}
-        <a href="#demo" className={linkClass}>
-          demo request form
+        Email{' '}
+        <a href="mailto:leads@avyukta.in" className={linkClass}>
+          leads@avyukta.in
         </a>
         , call{' '}
         <a href="tel:+918560000600" className={linkClass}>
