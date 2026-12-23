@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import avyuktaLogoDark from '../assets/avyukta-logo-dark.png'
 import avyuktaLogoLight from '../assets/avyukta-logo-light.png'
+import DemoRequestForm from './DemoRequestForm'
 
 const AVYUKTA_MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=Between+Mahadev+Mandir+and+Kirana,+Bharat+Mata+Circle,+Avyukta+Intellicall+A-26,+Laxminarayan+Vihar,+Vande+Mataram+Marg,+near+Kotecha+Building,+Jaipur,+Rajasthan+302020'
@@ -105,6 +106,7 @@ export default function Footer({ theme }) {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 pt-14 pb-24 sm:px-6 sm:pt-16 min-[1366px]:pb-8 lg:px-8">
+        <DemoRequestForm />
         <div className="grid gap-6 xl:grid-cols-2">
           <Panel>
             <div>
@@ -130,7 +132,7 @@ export default function Footer({ theme }) {
           <Panel>
             <LinkColumn title="References" links={REFERENCE_LINKS} split />
 
-            <div id="demo" tabIndex={-1} className="section-anchor">
+            <div>
               <ColumnTitle>Contact Us</ColumnTitle>
               <ul className="mt-5 space-y-4 text-sm">
                 <li>

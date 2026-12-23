@@ -198,7 +198,7 @@ const sections = [
   ['Security', '#security', 'Role-based access, activity records, encryption and app permissions'],
   ['Additional solutions', '#ai-vision', 'AI camera monitoring, smart traffic and e-challan, workplace and factory HRMS'],
   ['FAQ', '#faq', 'Short answers about the platform'],
-  ['Request a demo', '#demo', 'Contact sales by email, phone or WhatsApp'],
+  ['Request a demo', '#demo', 'Demo request form (the details are emailed to the Avyukta team), plus phone, WhatsApp and email'],
 ]
 
 const intro = `# Avyukta 911 Command Center

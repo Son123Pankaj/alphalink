@@ -1,4 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "SITE_URL=https://alphalink-livid.vercel.app npm run build"
+  "buildCommand": "SITE_URL=https://alphalink-livid.vercel.app npm run build",
+  "redirects": [
+    { "source": "/api/demo.php", "destination": "/api/demo", "permanent": false }
+  ]
 }

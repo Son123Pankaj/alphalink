@@ -141,6 +141,13 @@ export default function GlobalContactDesk() {
           </div>
 
           <div className="space-y-2.5">
+            <a
+              href="#demo"
+              onClick={() => setOpen(false)}
+              className="theme-btn-primary block rounded-lg px-4 py-2.5 text-center text-sm font-semibold"
+            >
+              Request a Demo
+            </a>
             {CONTACT_CHANNELS.map((item) => (
               <a
                 key={item.id}

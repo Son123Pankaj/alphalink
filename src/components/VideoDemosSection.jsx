@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { ExternalLink, LoaderCircle, Maximize2, Play, RotateCcw, X } from 'lucide-react'
 import { VIDEO_DEMOS } from '../data/siteContent'
 import SectionHeading from './SectionHeading'
+import PreviewDialog from './PreviewDialog'
 
 const SECONDARY_BUTTON =
   'inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--line)] px-4 py-2.5 text-sm font-semibold text-[var(--text)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]'
@@ -84,21 +85,6 @@ function VideoPlayer({ video }) {
 export default function VideoDemosSection() {
   const [inlinePlayingIds, setInlinePlayingIds] = useState({})
   const [theaterVideo, setTheaterVideo] = useState(null)
-  const closeRef = useRef(null)
-
-  useEffect(() => {
-    if (!theaterVideo) return
-    const opener = document.activeElement
-    closeRef.current?.focus()
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setTheaterVideo(null)
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => {
-      window.removeEventListener('keydown', onKeyDown)
-      opener?.focus?.()
-    }
-  }, [theaterVideo])
 
   const setInline = (id, playing) => {
     setInlinePlayingIds({ [id]: playing }) // one video at a time
@@ -198,23 +184,15 @@ export default function VideoDemosSection() {
       </div>
 
       {theaterVideo && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={theaterVideo.title}
-          onClick={() => setTheaterVideo(null)}
-        >
+        <PreviewDialog label={theaterVideo.title} onClose={() => setTheaterVideo(null)} maxWidth="max-w-4xl">
           <div
             className="w-full max-w-4xl overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--card2)] shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 border-b border-[var(--line)] px-5 py-3.5">
               <h3 className="min-w-0 truncate text-base font-semibold text-[var(--text)]">
                 {theaterVideo.title}
               </h3>
               <button
-                ref={closeRef}
                 type="button"
                 onClick={() => setTheaterVideo(null)}
                 aria-label="Close video player"
@@ -239,7 +217,7 @@ export default function VideoDemosSection() {
               </a>
             </p>
           </div>
-        </div>
+        </PreviewDialog>
       )}
     </section>
   )
