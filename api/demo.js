@@ -1,7 +1,8 @@
 import nodemailer from 'nodemailer'
 import { demoFields, validateDemoRequest } from '../src/data/demoRequest.js'
 
-const demoMailbox = 'pankaj.t@avyukta.in'
+const demoMailbox = 'pankaj.t@avyukta.in' // receives every demo request
+const defaultSender = 'leads@avyukta.in'
 const maxBytes = 24 * 1024
 
 async function readBody(req) {
@@ -46,13 +47,21 @@ export async function handleDemoRequest(req, res, settings) {
   // Hidden form field that people never see; bots that fill it are told it worked.
   if (typeof input.website === 'string' && input.website.trim()) return respond(200, { sent: true })
 
-  const port = Number(settings.DEMO_SMTP_PORT || 25)
   const user = settings.DEMO_SMTP_USER
   const pass = settings.DEMO_SMTP_PASSWORD
+  const port = Number(settings.DEMO_SMTP_PORT || (user ? 465 : 25))
   if (Boolean(user) !== Boolean(pass)) {
     console.error('Incomplete demo SMTP login configuration')
     return respond(503, { error: 'Email delivery is unavailable right now.' })
   }
+  // Vercel blocks outgoing port 25, and mail.avyukta.in accepts mail on 465 and
+  // 587 only after a mailbox login, so on Vercel a login is required.
+  if (process.env.VERCEL && port === 25) {
+    console.error('Demo enquiry not sent: Vercel blocks port 25. Set DEMO_SMTP_USER, DEMO_SMTP_PASSWORD and DEMO_SMTP_PORT=465 in the Vercel project settings.')
+    return respond(503, { error: 'Email delivery is unavailable right now.' })
+  }
+  // With a login, send from that mailbox: mail servers often refuse other senders.
+  const sender = user?.includes('@') ? user : defaultSender
   const relay = nodemailer.createTransport({
     host: settings.DEMO_SMTP_HOST || 'mail.avyukta.in',
     port,
@@ -65,10 +74,10 @@ export async function handleDemoRequest(req, res, settings) {
   })
   try {
     const receipt = await relay.sendMail({
-      from: { name: 'AvyuktaLEADS', address: demoMailbox },
+      from: { name: 'AvyuktaLEADS', address: sender },
       replyTo: { name: result.details.name, address: result.details.email },
-      to: { name: 'LEADS Team', address: demoMailbox },
-      subject: '911 Command Center demo request',
+      to: demoMailbox,
+      subject: `911 Command Center demo request: ${result.details.name}`,
       textEncoding: 'base64',
       text: demoFields.map(({ name, label }) => `${label}: ${result.details[name]}`).join('\n\n'),
     })
