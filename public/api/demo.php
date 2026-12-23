@@ -24,6 +24,8 @@ const SMTP_TIMEOUT = 60;                     // seconds
 const MAX_BODY_BYTES = 24576;
 const LIMIT_PER_IP = 5;                      // requests per visitor per hour
 const LIMIT_TOTAL = 200;                     // requests from everyone per day
+const LOGO_FILE = __DIR__ . '/avyukta-email-logo.png'; // shown at the top of the email
+const LOGO_CID = 'avyukta-logo@avyukta.in';
 
 // Same fields and limits as src/data/demoRequest.js
 const FIELDS = [
@@ -148,9 +150,63 @@ function header_text(string $text, bool $isName = false): string
     return implode("\r\n ", array_map(static fn ($word) => '=?UTF-8?B?' . base64_encode($word) . '?=', $words));
 }
 
+function html_text(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function base64_lines(string $content): string
+{
+    return rtrim(chunk_split(base64_encode($content), 76, "\r\n"));
+}
+
+/** The email as the team sees it. Keep in step with emailHtml in api/demo.js. */
+function email_html(array $details, string $received, string $page, bool $withLogo): string
+{
+    $cell = 'padding:10px 0;border-bottom:1px solid #eceff3;vertical-align:top;';
+    $row = static fn (string $label, string $value): string => '<tr>'
+        . '<td style="' . $cell . 'width:140px;color:#6b7280;font-size:14px">' . html_text($label) . '</td>'
+        . '<td style="' . $cell . 'color:#111827;font-size:15px;word-break:break-word">' . $value . '</td></tr>';
+    $link = static fn (string $href, string $text): string => '<a href="' . html_text($href) . '" style="color:#b84d06;text-decoration:underline">' . html_text($text) . '</a>';
+
+    $logo = $withLogo
+        ? '<img src="cid:' . LOGO_CID . '" width="240" height="59" alt="Avyukta Intellicall" style="display:block;border:0;width:240px;height:auto">'
+        : '<span style="font-size:22px;font-weight:bold;color:#111827">Avyukta Intellicall</span>';
+    $pageLine = $page === '' ? '' : '<br>Page: ' . $link($page, $page);
+
+    return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        . '<title>' . html_text('911 Command Center demo request: ' . $details['name']) . '</title></head>'
+        . '<body style="margin:0;padding:0;background:#f3f4f6">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6"><tr><td align="center" style="padding:24px 12px">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;font-family:Arial,Helvetica,sans-serif">'
+        . '<tr><td style="padding:24px 28px;border-bottom:3px solid #b84d06">' . $logo . '</td></tr>'
+        . '<tr><td style="padding:24px 28px 8px">'
+        . '<h1 style="margin:0 0 6px;font-size:20px;line-height:1.3;color:#111827">New demo request</h1>'
+        . '<p style="margin:0;font-size:14px;line-height:1.5;color:#4b5563">Sent from the demo form on the 911 Command Center page.</p>'
+        . '</td></tr>'
+        . '<tr><td style="padding:8px 28px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
+        . $row('Full name', html_text($details['name']))
+        . $row('Organization', html_text($details['company']))
+        . $row('Email address', $link('mailto:' . $details['email'], $details['email']))
+        . $row('Phone number', $link('tel:' . preg_replace('/[^0-9+]/', '', $details['phone']), $details['phone']))
+        . '</table></td></tr>'
+        . '<tr><td style="padding:20px 28px 0">'
+        . '<p style="margin:0 0 8px;font-size:14px;color:#6b7280">Message</p>'
+        . '<div style="padding:14px 16px;background:#fff5ee;border:1px solid #fbcdac;border-radius:8px;font-size:15px;line-height:1.6;color:#111827">' . nl2br(html_text($details['message']), false) . '</div>'
+        . '</td></tr>'
+        . '<tr><td style="padding:20px 28px 24px;font-size:13px;line-height:1.6;color:#6b7280">'
+        . 'Reply to this email to answer ' . html_text($details['name']) . ' directly.<br>'
+        . 'Received: ' . html_text($received) . $pageLine
+        . '</td></tr>'
+        . '</table></td></tr></table></body></html>';
+}
+
 function build_message(array $details): string
 {
     date_default_timezone_set('Asia/Kolkata');
+    $received = date('j M Y, g:i a') . ' IST';
+    $referer = (string) ($_SERVER['HTTP_REFERER'] ?? '');
+    $page = preg_match('#^https?://[^\s]{1,300}$#D', $referer) ? $referer : '';
     $lines = [
         'New demo request from the 911 Command Center page.',
         '',
@@ -162,13 +218,42 @@ function build_message(array $details): string
         'Message:',
         $details['message'],
         '',
-        'Received: ' . date('j M Y, g:i a') . ' IST',
+        'Reply to this email to answer ' . $details['name'] . ' directly.',
+        'Received: ' . $received,
     ];
-    $referer = (string) ($_SERVER['HTTP_REFERER'] ?? '');
-    if (preg_match('#^https?://[^\s]{1,300}$#D', $referer)) {
-        $lines[] = 'Page: ' . $referer;
+    if ($page !== '') {
+        $lines[] = 'Page: ' . $page;
     }
-    $body = preg_replace('/\r\n?|\n/', "\r\n", implode("\n", $lines));
+    $text = preg_replace('/\r\n?|\n/', "\r\n", implode("\n", $lines));
+
+    $logo = is_readable(LOGO_FILE) ? file_get_contents(LOGO_FILE) : false;
+    if ($logo === false) {
+        error_log('911 demo form: email logo not found at ' . LOGO_FILE . ', sending without it');
+    }
+    $html = email_html($details, $received, $page, $logo !== false);
+
+    // Plain text and HTML versions of the same email; the logo travels inside
+    // the message, so it shows without loading remote images.
+    $alt = 'alt-' . bin2hex(random_bytes(12));
+    $alternative = "--$alt\r\n"
+        . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . base64_lines($text) . "\r\n"
+        . "--$alt\r\n"
+        . "Content-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . base64_lines($html) . "\r\n"
+        . "--$alt--";
+    if ($logo === false) {
+        $contentType = "multipart/alternative; boundary=\"$alt\"";
+        $body = $alternative;
+    } else {
+        $related = 'rel-' . bin2hex(random_bytes(12));
+        $contentType = "multipart/related; type=\"multipart/alternative\"; boundary=\"$related\"";
+        $body = "--$related\r\n"
+            . "Content-Type: multipart/alternative; boundary=\"$alt\"\r\n\r\n" . $alternative . "\r\n"
+            . "--$related\r\n"
+            . "Content-Type: image/png; name=\"avyukta-logo.png\"\r\nContent-Transfer-Encoding: base64\r\n"
+            . 'Content-ID: <' . LOGO_CID . ">\r\nContent-Disposition: inline; filename=\"avyukta-logo.png\"\r\n\r\n"
+            . base64_lines($logo) . "\r\n"
+            . "--$related--";
+    }
 
     $headers = [
         'Date: ' . date('r'),
@@ -178,10 +263,9 @@ function build_message(array $details): string
         'Subject: ' . header_text('911 Command Center demo request: ' . $details['name']),
         'Message-ID: <' . bin2hex(random_bytes(16)) . '@avyukta.in>',
         'MIME-Version: 1.0',
-        'Content-Type: text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding: base64',
+        'Content-Type: ' . $contentType,
     ];
-    return implode("\r\n", $headers) . "\r\n\r\n" . rtrim(chunk_split(base64_encode($body), 76, "\r\n"));
+    return implode("\r\n", $headers) . "\r\n\r\n" . $body;
 }
 
 function smtp_write($socket, string $data): void

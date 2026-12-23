@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "SITE_URL=https://alphalink-livid.vercel.app npm run build",
+  "functions": {
+    "api/demo.js": { "includeFiles": "public/api/avyukta-email-logo.png" }
+  },
   "redirects": [
     { "source": "/api/demo.php", "destination": "/api/demo", "permanent": false }
   ]
